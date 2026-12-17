@@ -1,6 +1,9 @@
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// Created on first use: `new Resend()` throws without a key, which broke
+// builds in environments that don't have RESEND_API_KEY (e.g. previews).
+let resend: Resend | null = null;
+const getResend = () => (resend ??= new Resend(process.env.RESEND_API_KEY));
 
 const FROM = process.env.EMAIL_FROM || "Gigi's Concept <onboarding@resend.dev>";
 const REPLY_TO = process.env.EMAIL_REPLY_TO || "hello@gigisconceptstudio.com";
@@ -22,7 +25,7 @@ export async function sendEmail({
   }
 
   try {
-    const result = await resend.emails.send({
+    const result = await getResend().emails.send({
       from: FROM,
       to,
       replyTo: REPLY_TO,

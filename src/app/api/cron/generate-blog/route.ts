@@ -4,7 +4,6 @@ import { getPayload } from "@/lib/payload";
 import { getNextTopic } from "@/lib/blog-topics";
 import { cleanAiMarkdown, markdownToRichText, plainExcerpt } from "@/lib/blog-markdown";
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 export async function GET(request: NextRequest) {
   // Verify cron secret
@@ -29,6 +28,7 @@ export async function GET(request: NextRequest) {
   }
 
   // Generate blog content
+  const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY }); // created per request so builds work without a key
   const completion = await openai.chat.completions.create({
     model: "gpt-4o",
     messages: [

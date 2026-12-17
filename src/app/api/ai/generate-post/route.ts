@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
 import { requireAdmin } from "@/lib/require-admin";
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 export async function POST(request: NextRequest) {
   const denied = await requireAdmin(request);
@@ -25,6 +24,7 @@ Write SEO-optimized blog posts that:
 - Feel authentic, warm, and knowledgeable
 - Mention related services (photo booth, content creation) where natural`;
 
+  const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY }); // created per request so builds work without a key
   const completion = await openai.chat.completions.create({
     model: "gpt-4o",
     messages: [

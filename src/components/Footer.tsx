@@ -31,7 +31,7 @@ export function Footer({
   logoUrl,
   tagline = "Editorial content and a timeless photo-booth experience, quietly crafted, beautifully delivered.",
   contactEmail = "hello@gigisconceptstudio.com",
-  instagramUrl = "https://instagram.com",
+  instagramUrl = "https://www.instagram.com/gigisconcept.studio/",
   tiktokUrl = "https://tiktok.com",
 }: FooterProps) {
   const pathname = usePathname();
@@ -81,7 +81,7 @@ export function Footer({
 
         <div className="border-t border-brand-700/30 pt-8 text-center">
           <p className="text-xs tracking-widest text-brand-500">
-            &copy; {new Date().getFullYear()} Gigi&apos;s Concept. All rights reserved.
+            {`© ${new Date().getFullYear()} Gigi's Concept. All rights reserved.`}
           </p>
         </div>
       </div>

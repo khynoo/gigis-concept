@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { requireAdmin } from "@/lib/require-admin";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 30;
@@ -81,6 +82,8 @@ If a feature does not exist yet, always let the user know it can be built by ope
 Answer questions concisely and helpfully. Use numbered steps when explaining how to do something. Always be honest about what works and what does not work yet.`;
 
 export async function POST(req: NextRequest) {
+  const denied = await requireAdmin(req);
+  if (denied) return denied;
   try {
     const { message, history } = await req.json();
     const apiKey = process.env.OPENAI_API_KEY;

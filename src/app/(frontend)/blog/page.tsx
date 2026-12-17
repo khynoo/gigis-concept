@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { getPayload } from "@/lib/payload";
+import { plainExcerpt } from "@/lib/blog-markdown";
 
 function getImageUrl(img: unknown): string | null {
   if (!img || typeof img !== "object") return null;
@@ -119,7 +120,7 @@ export default async function BlogPage({
                   </h2>
                   {post.excerpt && (
                     <p className="text-[13px] text-brand-600 leading-[1.8] line-clamp-3">
-                      {post.excerpt}
+                      {plainExcerpt(post.excerpt, post.title)}
                     </p>
                   )}
                 </Link>

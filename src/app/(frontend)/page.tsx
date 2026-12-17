@@ -224,7 +224,7 @@ export default async function Home() {
           <Link href={(ctaBlock?.buttonHref as string) || "/contact"} className="inline-block border border-white/40 text-white px-14 py-4 text-[10px] tracking-[0.35em] hover:bg-white hover:text-brand-900 transition-all">
             {(ctaBlock?.buttonLabel as string) || "GET YOUR QUOTE"}
           </Link>
-          <p className="text-[11px] text-white/40 mt-6">+1 (832) 873-7776 &middot; hello@gigisconcept.com</p>
+          <p className="text-[11px] text-white/40 mt-6">+1 (832) 873-7776 &middot; hello@gigisconceptstudio.com</p>
         </div>
       </section>
 
@@ -257,8 +257,8 @@ export default async function Home() {
           <InquiryForm />
           <div className="text-center mt-16 pt-12 border-t border-brand-400/30">
             <p className="text-[13px] text-brand-600 mb-3">Or reach us directly at</p>
-            <a href={`mailto:${(settings as Record<string, unknown>)?.contactEmail || "hello@gigisconcept.com"}`} className="text-brand-900 underline underline-offset-4 text-lg">
-              {(settings as Record<string, unknown>)?.contactEmail as string || "hello@gigisconcept.com"}
+            <a href={`mailto:${(settings as Record<string, unknown>)?.contactEmail || "hello@gigisconceptstudio.com"}`} className="text-brand-900 underline underline-offset-4 text-lg">
+              {(settings as Record<string, unknown>)?.contactEmail as string || "hello@gigisconceptstudio.com"}
             </a>
           </div>
         </div>
@@ -341,13 +341,13 @@ export default async function Home() {
             description: "Luxury content creation and photo booth services in Dallas, Texas",
             url: "https://www.gigisconceptstudio.com",
             telephone: "+1-832-873-7776",
-            email: "hello@gigisconcept.com",
+            email: "hello@gigisconceptstudio.com",
             address: { "@type": "PostalAddress", addressLocality: "Dallas", addressRegion: "TX", postalCode: "75219", addressCountry: "US" },
             geo: { "@type": "GeoCoordinates", latitude: 32.7767, longitude: -96.7970 },
             areaServed: { "@type": "GeoCircle", geoMidpoint: { "@type": "GeoCoordinates", latitude: 32.7767, longitude: -96.7970 }, geoRadius: "40000" },
             priceRange: `$${minPrice}–$${maxPrice}`,
             image: "https://www.gigisconceptstudio.com/og-image.png",
-            sameAs: ["https://www.instagram.com/gigisconcept.ig/"],
+            sameAs: ["https://www.instagram.com/gigisconcept.studio/"],
             hasOfferCatalog: {
               "@type": "OfferCatalog",
               name: "Services",

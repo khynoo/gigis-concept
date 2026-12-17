@@ -23,8 +23,8 @@ export const SiteSettings: GlobalConfig = {
         {
           label: "Social",
           fields: [
-            { name: "instagramUrl", type: "text", admin: { description: "Full URL to your Instagram profile (e.g. https://instagram.com/gigisconcept)" } },
-            { name: "instagramHandle", type: "text", admin: { description: "Your Instagram handle without @ (e.g. gigisconcept). Used for the embedded Instagram feed on your gallery page." } },
+            { name: "instagramUrl", type: "text", admin: { description: "Full URL to your Instagram profile (e.g. https://www.instagram.com/gigisconcept.studio/)" } },
+            { name: "instagramHandle", type: "text", admin: { description: "Your Instagram handle without @ (e.g. gigisconcept.studio). Used for the embedded Instagram feed on your gallery page." } },
             { name: "instagramWidgetId", type: "text", admin: { description: "Optional: paste your Elfsight widget ID here for an auto-updating Instagram feed. Get one free at elfsight.com — no credit card needed. It looks like 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'" } },
             { name: "facebookUrl", type: "text", admin: { description: "Full URL to your Facebook page" } },
             { name: "tiktokUrl", type: "text", admin: { description: "Full URL to your TikTok profile" } },

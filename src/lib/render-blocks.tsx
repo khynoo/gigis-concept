@@ -193,7 +193,7 @@ function GallerySectionBlock({ b }: { b: Block }) {
 
 // ── Block: Contact Section ───────────────────────────────────
 function ContactSectionBlock({ b, contactEmail }: { b: Block; contactEmail?: string }) {
-  const email = contactEmail || "hello@gigisconcept.com";
+  const email = contactEmail || "hello@gigisconceptstudio.com";
   return (
     <section id="contact" className="py-16 sm:py-28 md:py-36 bg-brand-200">
       <div className="max-w-3xl mx-auto px-4 sm:px-6">

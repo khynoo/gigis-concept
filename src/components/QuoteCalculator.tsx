@@ -162,7 +162,7 @@ export function QuoteCalculator({
             <div>
               <p className="text-[12px] text-brand-900">{a.name}</p>
               <p className="text-[10px] text-brand-500">
-                {a.priceDisplay}{a.unit === "per_hour" ? "/hr" : ""} {a.note ? `(${a.note})` : ""}
+                {a.priceDisplay}{a.unit === "per_hour" && !/\/\s*hr\b/i.test(a.priceDisplay || "") ? "/hr" : ""} {a.note ? `(${a.note})` : ""}
               </p>
             </div>
             <div className="flex items-center gap-2">

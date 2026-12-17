@@ -59,7 +59,7 @@ export default function QuoteAcceptPage() {
         <div className="max-w-2xl mx-auto px-6 text-center">
           <h1 className="font-script text-5xl text-brand-900 mb-6">Quote Accepted!</h1>
           <p className="text-brand-600 mb-4">Thank you for accepting your quote. We&apos;ll send your contract and deposit invoice shortly.</p>
-          <p className="text-brand-500 text-sm">Questions? Email hello@gigisconcept.com</p>
+          <p className="text-brand-500 text-sm">Questions? Email hello@gigisconceptstudio.com</p>
         </div>
       </section>
     );

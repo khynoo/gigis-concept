@@ -70,8 +70,8 @@ function FallbackContent({
 
 export default async function ContactPage() {
   let blocks: Record<string, unknown>[] | null = null;
-  let contactEmail = "hello@gigisconcept.com";
-  let instagramUrl = "https://instagram.com";
+  let contactEmail = "hello@gigisconceptstudio.com";
+  let instagramUrl = "https://www.instagram.com/gigisconcept.studio/";
   let facebookUrl = "https://facebook.com";
   let tiktokUrl = "https://tiktok.com";
 

@@ -96,13 +96,13 @@ describe("Navbar", () => {
 
     // Menu should not show contact info initially (mobile menu closed)
     expect(
-      screen.queryByText(/hello@gigisconcept.com/),
+      screen.queryByText(/hello@gigisconceptstudio.com/),
     ).not.toBeInTheDocument();
 
     // Open mobile menu
     fireEvent.click(menuBtn);
     expect(
-      screen.getByText(/hello@gigisconcept.com/),
+      screen.getByText(/hello@gigisconceptstudio.com/),
     ).toBeInTheDocument();
   });
 });

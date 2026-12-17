@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { sendEmail, inquiryAutoReplyHtml, ownerNotificationHtml, consultationConfirmationHtml, reviewRequestHtml } from "@/lib/email";
+import { requireAdmin } from "@/lib/require-admin";
 
 export async function POST(request: NextRequest) {
   try {
@@ -39,6 +40,9 @@ export async function POST(request: NextRequest) {
       }
 
       case "review_request": {
+        // Only the admin sends review requests; the public forms never use this.
+        const denied = await requireAdmin(request);
+        if (denied) return denied;
         const result = await sendEmail({
           to: data.email,
           subject: "How was your experience? — Gigi's Concept",

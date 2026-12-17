@@ -1,8 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getPayload } from "@/lib/payload";
 import { sendEmail } from "@/lib/email";
+import { requireAdmin } from "@/lib/require-admin";
 
 export async function POST(request: NextRequest) {
+  const denied = await requireAdmin(request);
+  if (denied) return denied;
   try {
     const { broadcastId } = await request.json();
     if (!broadcastId) return NextResponse.json({ error: "broadcastId required" }, { status: 400 });

@@ -122,7 +122,7 @@ export default function InvoicePayPage() {
                 Click below to pay securely via Stripe. We never see your card details.
               </p>
               <button
-                onClick={() => alert("Stripe integration coming soon. For now, contact hello@gigisconcept.com to arrange payment.")}
+                onClick={() => alert("Stripe integration coming soon. For now, contact hello@gigisconceptstudio.com to arrange payment.")}
                 className="bg-brand-900 text-white px-14 py-4 text-[10px] tracking-[0.3em] hover:bg-brand-700 transition-colors"
               >
                 PAY {fmt(invoice.balanceCents)}

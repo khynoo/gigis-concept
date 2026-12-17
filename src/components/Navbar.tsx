@@ -37,7 +37,7 @@ export function Navbar({
   ctaHref = "/contact",
   mobileCta = "BUILD YOUR QUOTE",
   mobileCtaHref = "/pricing",
-  contactEmail = "hello@gigisconcept.com",
+  contactEmail = "hello@gigisconceptstudio.com",
   phone = "+1 (832) 873-7776",
 }: NavbarProps) {
   const navLinks = links && links.length > 0 ? links : defaultLinks;

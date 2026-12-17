@@ -2,13 +2,16 @@ import { NextRequest, NextResponse } from "next/server";
 import OpenAI from "openai";
 import { getPayload } from "@/lib/payload";
 import { getNextTopic } from "@/lib/blog-topics";
+import { cleanAiMarkdown, markdownToRichText, plainExcerpt } from "@/lib/blog-markdown";
 
 const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 export async function GET(request: NextRequest) {
   // Verify cron secret
+  // Without a CRON_SECRET the old check accepted "Bearer undefined" from anyone.
+  const cronSecret = process.env.CRON_SECRET;
   const authHeader = request.headers.get("authorization");
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
@@ -57,8 +60,8 @@ export async function GET(request: NextRequest) {
     data: {
       title: result.title || topic,
       slug,
-      excerpt: result.excerpt || "",
-      content: { root: { type: "root", children: [{ type: "paragraph", children: [{ type: "text", text: result.content || "" }] }] } },
+      excerpt: plainExcerpt(result.excerpt || "", result.title || topic),
+      content: await markdownToRichText(payload, cleanAiMarkdown(result.content || "", result.title || topic)),
       category,
       tags: (result.tags || []).map((tag: string) => ({ tag })),
       author: "Gigi",

@@ -4,13 +4,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPayload } from "@/lib/payload";
 import { RichText } from "@payloadcms/richtext-lexical/react";
+import { cleanAiMarkdown, getRawMarkdown, markdownToRichText } from "@/lib/blog-markdown";
 
 export const dynamic = "force-dynamic";
 
+// Payload media URLs (/api/media/file/...) are publicly readable, so use them
+// as-is, the same way the blog list page does. Stripping the prefix pointed
+// featured images at files that don't exist in /public and broke them.
 function fixMediaUrl(url: string | undefined): string | undefined {
-  if (!url) return undefined;
-  if (url.startsWith("/api/media/file/")) return `/${url.replace("/api/media/file/", "")}`;
-  return url;
+  return url || undefined;
 }
 
 export async function generateMetadata({
@@ -68,6 +70,17 @@ export default async function BlogPostPage({
   const imageUrl = fixMediaUrl(imageObj?.url as string);
   const imageAlt = (imageObj?.alt as string) || post.title;
 
+  // Older AI posts were saved as raw markdown in one paragraph; render them properly.
+  let content = post.content;
+  const rawMarkdown = getRawMarkdown(post.content);
+  if (rawMarkdown) {
+    try {
+      content = await markdownToRichText(payload, cleanAiMarkdown(rawMarkdown, post.title));
+    } catch (err) {
+      console.error("Could not convert blog markdown", err);
+    }
+  }
+
   // JSON-LD structured data
   const jsonLd = {
     "@context": "https://schema.org",
@@ -81,7 +94,7 @@ export default async function BlogPostPage({
     publisher: {
       "@type": "Organization",
       name: "Gigi's Concept",
-      url: "https://gigisconcept.com",
+      url: "https://www.gigisconceptstudio.com",
     },
   };
 
@@ -136,7 +149,7 @@ export default async function BlogPostPage({
 
           {/* Content */}
           <div className="prose prose-lg max-w-none text-brand-900 leading-[2]">
-            {post.content && <RichText data={post.content} />}
+            {content && <RichText data={content} />}
           </div>
 
           {/* CTA */}

@@ -1,4 +1,4 @@
-import type { CollectionConfig } from "payload";
+import type { CollectionConfig, Where } from "payload";
 
 export const GalleryImages: CollectionConfig = {
   slug: "gallery-images",
@@ -12,7 +12,18 @@ export const GalleryImages: CollectionConfig = {
     },
   },
   access: {
-    read: () => true,
+    // Logged-in admins see everything. Visitors only see public, non-hidden photos.
+    // (The site's own pages load galleries on the server and are not affected.)
+    read: ({ req: { user } }) => {
+      if (user) return true;
+      const publicOnly: Where = {
+        and: [
+          { category: { equals: "public" } },
+          { hidden: { not_equals: true } },
+        ],
+      };
+      return publicOnly;
+    },
   },
   fields: [
     {
@@ -51,6 +62,7 @@ export const GalleryImages: CollectionConfig = {
     {
       name: "password",
       type: "text",
+      access: { read: ({ req: { user } }) => Boolean(user) },
       admin: {
         condition: (data) => data?.category === "password",
         description: "The password visitors enter to view this collection. Share this with your client.",
@@ -59,6 +71,7 @@ export const GalleryImages: CollectionConfig = {
     {
       name: "clientName",
       type: "text",
+      access: { read: ({ req: { user } }) => Boolean(user) },
       admin: {
         condition: (data) => data?.category === "private" || data?.category === "password",
         description: "Client's name — helps you find their gallery in the list",
@@ -67,6 +80,7 @@ export const GalleryImages: CollectionConfig = {
     {
       name: "clientEmail",
       type: "email",
+      access: { read: ({ req: { user } }) => Boolean(user) },
       admin: {
         condition: (data) => data?.category === "private" || data?.category === "password",
         description: "Client's email — used to send them the gallery link",

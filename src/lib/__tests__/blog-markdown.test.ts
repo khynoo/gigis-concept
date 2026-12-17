@@ -5,7 +5,7 @@ vi.mock("@payloadcms/richtext-lexical", () => ({
   editorConfigFactory: { default: vi.fn() },
 }));
 
-import { cleanAiMarkdown, getRawMarkdown, plainExcerpt } from "../blog-markdown";
+import { cleanAiMarkdown, getRawMarkdown, plainExcerpt, restoreLineBreaks } from "../blog-markdown";
 
 const single = (text: string) => ({
   root: { type: "root", children: [{ type: "paragraph", children: [{ type: "text", text }] }] },
@@ -64,5 +64,38 @@ describe("plainExcerpt", () => {
 
   it("leaves a clean excerpt unchanged", () => {
     expect(plainExcerpt("A short summary.", "My Post")).toBe("A short summary.");
+  });
+});
+
+describe("restoreLineBreaks (posts stored with line breaks turned into spaces)", () => {
+  const flattened =
+    "Title: My Post  ### The Basics  Intro text here:  1. **First**: one.    - **Sub item**: detail.  2. **Second**: two.";
+
+  it("turns runs of 2+ spaces back into line breaks, indenting nested items", () => {
+    expect(restoreLineBreaks(flattened)).toBe(
+      "Title: My Post\n### The Basics\nIntro text here:\n1. **First**: one.\n   - **Sub item**: detail.\n2. **Second**: two.",
+    );
+  });
+
+  it("leaves single spaces (like '$800 - $1,500') alone", () => {
+    expect(restoreLineBreaks("Costs $800 - $1,500 total.")).toBe("Costs $800 - $1,500 total.");
+  });
+
+  it("leaves text that already has line breaks unchanged", () => {
+    expect(restoreLineBreaks("a  b\nc")).toBe("a  b\nc");
+  });
+
+  it("is applied by getRawMarkdown, so the title line can be dropped without emptying the post", () => {
+    const md = getRawMarkdown(single(flattened));
+    expect(md).toContain("\n### The Basics");
+    expect(cleanAiMarkdown(md!, "My Post")).toMatch(/^### The Basics/);
+  });
+});
+
+describe("cleanAiMarkdown safety", () => {
+  it("never removes the only line", () => {
+    expect(cleanAiMarkdown("Title: Everything on one line **bold**", "Other")).toBe(
+      "Title: Everything on one line **bold**",
+    );
   });
 });

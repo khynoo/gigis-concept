@@ -30,7 +30,19 @@ export function getRawMarkdown(content: unknown): string | null {
   const [textNode] = paragraph.children;
   if (textNode.type !== "text" || typeof textNode.text !== "string") return null;
 
-  return MARKDOWN_HINT.test(textNode.text) ? textNode.text : null;
+  const text = restoreLineBreaks(textNode.text);
+  return MARKDOWN_HINT.test(text) ? text : null;
+}
+
+/**
+ * The stored posts lost their line breaks: each "\n" became a space, so a
+ * blank line shows up as 2 spaces and an indented sub-item as 4+. Runs of 2+
+ * spaces never occur in normal prose, so turn them back into line breaks
+ * (keeping an indent for nested list items).
+ */
+export function restoreLineBreaks(text: string): string {
+  if (text.includes("\n")) return text;
+  return text.replace(/ {2,}/g, (run) => (run.length >= 4 ? "\n   " : "\n"));
 }
 
 /** Remove the AI's "Title: ..." line or a heading that repeats the post title. */
@@ -49,7 +61,8 @@ export function cleanAiMarkdown(markdown: string, title?: string): string {
   const isTitleLine = /^title:/i.test(first.trim());
   const repeatsTitle = title !== undefined && normalize(first) === normalize(title);
 
-  if (isTitleLine || repeatsTitle) lines.shift();
+  // Never drop the only line: that would leave the post empty.
+  if ((isTitleLine || repeatsTitle) && lines.length > 1) lines.shift();
   return lines.join("\n").trim();
 }
 

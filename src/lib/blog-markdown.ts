@@ -30,8 +30,10 @@ export function getRawMarkdown(content: unknown): string | null {
   const [textNode] = paragraph.children;
   if (textNode.type !== "text" || typeof textNode.text !== "string") return null;
 
+  // Plain prose whose paragraph breaks were flattened counts too: converting
+  // it splits it back into paragraphs.
   const text = restoreLineBreaks(textNode.text);
-  return MARKDOWN_HINT.test(text) ? text : null;
+  return MARKDOWN_HINT.test(text) || text !== textNode.text ? text : null;
 }
 
 /**

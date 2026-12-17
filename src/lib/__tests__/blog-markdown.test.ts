@@ -99,3 +99,11 @@ describe("cleanAiMarkdown safety", () => {
     );
   });
 });
+
+describe("getRawMarkdown with plain prose", () => {
+  it("returns flattened plain paragraphs so they get split back up", () => {
+    expect(getRawMarkdown(single("First paragraph.  Second paragraph."))).toBe(
+      "First paragraph.\nSecond paragraph.",
+    );
+  });
+});

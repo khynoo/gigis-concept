@@ -96,3 +96,36 @@
     line-height: 1.7;
   }
 }
+
+/* Blog post body. The pages use Tailwind "prose" classes, but the typography
+   plugin isn't installed, so headings and lists had no styling at all. */
+.payload-richtext > * + * {
+  margin-top: 1.25em;
+}
+.payload-richtext h2,
+.payload-richtext h3,
+.payload-richtext h4 {
+  color: var(--color-brand-900);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 2em;
+}
+.payload-richtext h2 { font-size: 1.75em; }
+.payload-richtext h3 { font-size: 1.45em; }
+.payload-richtext h4 { font-size: 1.2em; }
+.payload-richtext ul,
+.payload-richtext ol {
+  padding-left: 1.5em;
+}
+.payload-richtext ul { list-style: disc; }
+.payload-richtext ol { list-style: decimal; }
+.payload-richtext ul ul { list-style: circle; }
+.payload-richtext li + li { margin-top: 0.5em; }
+.payload-richtext li > ul,
+.payload-richtext li > ol { margin-top: 0.5em; }
+.payload-richtext li::marker { color: var(--color-brand-600); }
+.payload-richtext strong { font-weight: 600; }
+.payload-richtext a {
+  color: var(--color-brand-700);
+  text-decoration: underline;
+}

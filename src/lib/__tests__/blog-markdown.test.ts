@@ -71,9 +71,9 @@ describe("restoreLineBreaks (posts stored with line breaks turned into spaces)",
   const flattened =
     "Title: My Post  ### The Basics  Intro text here:  1. **First**: one.    - **Sub item**: detail.  2. **Second**: two.";
 
-  it("turns runs of 2+ spaces back into line breaks, indenting nested items", () => {
+  it("turns runs of 2+ spaces back into paragraphs and list lines, indenting nested items", () => {
     expect(restoreLineBreaks(flattened)).toBe(
-      "Title: My Post\n### The Basics\nIntro text here:\n1. **First**: one.\n   - **Sub item**: detail.\n2. **Second**: two.",
+      "Title: My Post\n\n### The Basics\n\nIntro text here:\n1. **First**: one.\n   - **Sub item**: detail.\n2. **Second**: two.",
     );
   });
 
@@ -87,7 +87,7 @@ describe("restoreLineBreaks (posts stored with line breaks turned into spaces)",
 
   it("is applied by getRawMarkdown, so the title line can be dropped without emptying the post", () => {
     const md = getRawMarkdown(single(flattened));
-    expect(md).toContain("\n### The Basics");
+    expect(md).toContain("\n\n### The Basics");
     expect(cleanAiMarkdown(md!, "My Post")).toMatch(/^### The Basics/);
   });
 });
@@ -103,7 +103,7 @@ describe("cleanAiMarkdown safety", () => {
 describe("getRawMarkdown with plain prose", () => {
   it("returns flattened plain paragraphs so they get split back up", () => {
     expect(getRawMarkdown(single("First paragraph.  Second paragraph."))).toBe(
-      "First paragraph.\nSecond paragraph.",
+      "First paragraph.\n\nSecond paragraph.",
     );
   });
 });

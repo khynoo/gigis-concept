@@ -44,7 +44,13 @@ export function getRawMarkdown(content: unknown): string | null {
  */
 export function restoreLineBreaks(text: string): string {
   if (text.includes("\n")) return text;
-  return text.replace(/ {2,}/g, (run) => (run.length >= 4 ? "\n   " : "\n"));
+  // List items stay on consecutive lines (so the list isn't split); anything
+  // else gets a blank line, which markdown needs to start a new paragraph.
+  return text.replace(/ {2,}/g, (run: string, offset: number) => {
+    const startsListItem = /^([-*]|\d+\.) /.test(text.slice(offset + run.length));
+    if (!startsListItem) return "\n\n";
+    return run.length >= 4 ? "\n   " : "\n";
+  });
 }
 
 /** Remove the AI's "Title: ..." line or a heading that repeats the post title. */

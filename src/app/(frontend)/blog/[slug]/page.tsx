@@ -111,17 +111,17 @@ export default async function BlogPostPage({
           <div className="text-center mb-12">
             <Link
               href="/blog"
-              className="text-[10px] tracking-[0.3em] text-brand-500 uppercase hover:text-brand-700 transition-colors"
+              className="text-[11px] tracking-[0.3em] text-brand-500 uppercase hover:text-brand-700 transition-colors"
             >
               &larr; Back to Blog
             </Link>
-            <p className="text-[10px] tracking-[0.2em] text-brand-500 uppercase mt-6 mb-4">
+            <p className="text-[11px] tracking-[0.2em] text-brand-500 uppercase mt-6 mb-4">
               {post.category?.replace("-", " ")}
             </p>
             <h1 className="font-script text-4xl md:text-5xl text-brand-900 mb-4 leading-tight">
               {post.title}
             </h1>
-            <p className="text-[13px] text-brand-500">
+            <p className="text-[15px] text-brand-500">
               By {post.author || "Gigi"} &middot;{" "}
               {post.publishedDate
                 ? new Date(post.publishedDate).toLocaleDateString("en-US", {
@@ -159,7 +159,7 @@ export default async function BlogPostPage({
             </p>
             <Link
               href="/contact"
-              className="inline-block bg-brand-900 text-white px-10 py-3.5 text-[10px] tracking-[0.25em] hover:bg-brand-700 transition-colors"
+              className="inline-block bg-brand-900 text-white px-10 py-3.5 text-[11px] tracking-[0.25em] hover:bg-brand-700 transition-colors"
             >
               GET YOUR QUOTE
             </Link>

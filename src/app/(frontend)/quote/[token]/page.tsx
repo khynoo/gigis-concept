@@ -47,7 +47,7 @@ export default function QuoteAcceptPage() {
         <div className="max-w-2xl mx-auto px-6 text-center">
           <h1 className="font-script text-5xl text-brand-900 mb-6">Quote Not Found</h1>
           <p className="text-brand-600 mb-8">This quote link may have expired or is invalid. Please contact us for a new quote.</p>
-          <Link href="/contact" className="bg-brand-900 text-white px-8 py-3 text-[10px] tracking-[0.25em]">CONTACT US</Link>
+          <Link href="/contact" className="bg-brand-900 text-white px-8 py-3 text-[11px] tracking-[0.25em]">CONTACT US</Link>
         </div>
       </section>
     );
@@ -69,7 +69,7 @@ export default function QuoteAcceptPage() {
     <section className="py-20 bg-white">
       <div className="max-w-2xl mx-auto px-6">
         <div className="text-center mb-12">
-          <p className="text-[10px] tracking-[0.5em] text-brand-500 mb-4 uppercase">Your Proposal</p>
+          <p className="text-[11px] tracking-[0.5em] text-brand-500 mb-4 uppercase">Your Proposal</p>
           <h1 className="font-script text-5xl text-brand-900 mb-2">Quote #{quote.quoteNumber}</h1>
           <p className="text-brand-600">For {quote.clientName}</p>
         </div>
@@ -78,10 +78,10 @@ export default function QuoteAcceptPage() {
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-brand-200">
-                <th className="text-left py-2 text-brand-500 text-[10px] tracking-[0.15em] uppercase">Item</th>
-                <th className="text-right py-2 text-brand-500 text-[10px] tracking-[0.15em] uppercase">Qty</th>
-                <th className="text-right py-2 text-brand-500 text-[10px] tracking-[0.15em] uppercase">Unit</th>
-                <th className="text-right py-2 text-brand-500 text-[10px] tracking-[0.15em] uppercase">Total</th>
+                <th className="text-left py-2 text-brand-500 text-[11px] tracking-[0.15em] uppercase">Item</th>
+                <th className="text-right py-2 text-brand-500 text-[11px] tracking-[0.15em] uppercase">Qty</th>
+                <th className="text-right py-2 text-brand-500 text-[11px] tracking-[0.15em] uppercase">Unit</th>
+                <th className="text-right py-2 text-brand-500 text-[11px] tracking-[0.15em] uppercase">Total</th>
               </tr>
             </thead>
             <tbody>
@@ -130,7 +130,7 @@ export default function QuoteAcceptPage() {
               await fetch(`/api/quotes/${token}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status: "accepted" }) }).catch(() => {});
               setAccepted(true);
             }}
-            className="bg-brand-900 text-white px-14 py-4 text-[10px] tracking-[0.3em] hover:bg-brand-700 transition-colors"
+            className="bg-brand-900 text-white px-14 py-4 text-[11px] tracking-[0.3em] hover:bg-brand-700 transition-colors"
           >
             ACCEPT QUOTE
           </button>

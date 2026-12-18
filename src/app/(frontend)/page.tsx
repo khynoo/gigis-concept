@@ -83,6 +83,14 @@ export default async function Home() {
 
   // Image URLs from CMS or fallback to static files
   const aboutImage = (about && getMediaUrl(about.image)) || "/gigi-portrait.png";
+  const aboutParagraph1 =
+    (about?.paragraph1 as string) ||
+    "Gigi's Concept is a boutique content & photo-booth studio based in Dallas, serving clients across Texas and beyond.";
+  const aboutParagraph2Raw =
+    (about?.paragraph2 as string) ||
+    "Every shoot is treated like a small cover story, because the best moments rarely shout. They whisper.";
+  // The saved first paragraph already ends with the second one, so it showed twice.
+  const aboutParagraph2 = aboutParagraph1.includes(aboutParagraph2Raw.trim()) ? null : aboutParagraph2Raw;
   const card1Image = (twoWays && getMediaUrl(twoWays.card1Image)) || "/content-creation-bts.png";
   const card2Image = (twoWays && getMediaUrl(twoWays.card2Image)) || "/photo-booth.png";
 
@@ -95,7 +103,7 @@ export default async function Home() {
           <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/50 z-10" />
         </div>
         <div className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 text-center text-white py-12 sm:py-20">
-          <p className="text-[10px] md:text-[11px] tracking-[0.5em] text-white/60 mb-10 uppercase">
+          <p className="text-[11px] md:text-[11px] tracking-[0.5em] text-white/60 mb-10 uppercase">
             {(hero?.subtitle as string) || "Content Creation · Luxury Photo Booth"}
           </p>
           <h1 className="font-script text-5xl sm:text-6xl md:text-[6.5rem] leading-[0.85] mb-4 sm:mb-5">
@@ -104,14 +112,14 @@ export default async function Home() {
           <p className="text-xl sm:text-2xl md:text-4xl tracking-[0.2em] sm:tracking-[0.3em] font-extralight uppercase mb-8 sm:mb-12 text-white/90">
             {(hero?.subheading as string) || "Moments"}
           </p>
-          <p className="text-[13px] md:text-[15px] text-white/70 max-w-sm mx-auto mb-8 sm:mb-16 leading-[1.9]">
+          <p className="text-[15px] md:text-[15px] text-white/70 max-w-sm mx-auto mb-8 sm:mb-16 leading-[1.9]">
             {(hero?.tagline as string) || "Editorial content and a timeless photo-booth experience, quietly crafted, beautifully delivered."}
           </p>
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center w-full sm:w-auto">
-            <Link href={(hero?.ctaPrimaryHref as string) || "/services"} className="w-full sm:w-auto text-center bg-white text-brand-900 px-8 sm:px-10 py-3.5 sm:py-4 text-[10px] tracking-[0.25em] sm:tracking-[0.3em] hover:bg-brand-200 transition-colors">
+            <Link href={(hero?.ctaPrimaryHref as string) || "/services"} className="w-full sm:w-auto text-center bg-white text-brand-900 px-8 sm:px-10 py-3.5 sm:py-4 text-[11px] tracking-[0.25em] sm:tracking-[0.3em] hover:bg-brand-200 transition-colors">
               {(hero?.ctaPrimaryLabel as string) || "EXPLORE SERVICES"}
             </Link>
-            <Link href={(hero?.ctaSecondaryHref as string) || "/contact"} className="w-full sm:w-auto text-center border border-white/40 text-white px-8 sm:px-10 py-3.5 sm:py-4 text-[10px] tracking-[0.25em] sm:tracking-[0.3em] hover:bg-white hover:text-brand-900 transition-all">
+            <Link href={(hero?.ctaSecondaryHref as string) || "/contact"} className="w-full sm:w-auto text-center border border-white/40 text-white px-8 sm:px-10 py-3.5 sm:py-4 text-[11px] tracking-[0.25em] sm:tracking-[0.3em] hover:bg-white hover:text-brand-900 transition-all">
               {(hero?.ctaSecondaryLabel as string) || "INQUIRE"}
             </Link>
           </div>
@@ -126,7 +134,7 @@ export default async function Home() {
               <Image src={aboutImage} alt="Gigi, Founder" width={800} height={533} className="w-full h-auto grayscale group-hover:grayscale-0 transition-all duration-700" priority />
             </div>
             <div className="text-center md:text-left">
-              <p className="text-[10px] tracking-[0.5em] text-brand-500 mb-7 uppercase">
+              <p className="text-[11px] tracking-[0.5em] text-brand-500 mb-7 uppercase">
                 {(about?.eyebrow as string) || "The Studio"}
               </p>
               <h2 className="font-script text-[2rem] sm:text-[2.4rem] md:text-[3rem] text-brand-900 leading-[1.15] mb-2">
@@ -135,12 +143,12 @@ export default async function Home() {
               <h2 className="font-script text-[2rem] sm:text-[2.4rem] md:text-[3rem] text-brand-900 leading-[1.15] mb-6 sm:mb-10">
                 {(about?.heading2 as string) || "captured on camera."}
               </h2>
-              <p className="text-[14px] text-brand-600 leading-[2] mb-5">
-                {(about?.paragraph1 as string) || "Gigi's Concept is a boutique content & photo-booth studio based in Dallas, serving clients across Texas and beyond."}
+              <p className={`text-[16px] text-brand-600 leading-[2] whitespace-pre-line ${aboutParagraph2 ? "mb-5" : "mb-12"}`}>
+                {aboutParagraph1}
               </p>
-              <p className="text-[14px] text-brand-600 leading-[2] mb-12">
-                {(about?.paragraph2 as string) || "Every shoot is treated like a small cover story, because the best moments rarely shout. They whisper."}
-              </p>
+              {aboutParagraph2 && (
+                <p className="text-[16px] text-brand-600 leading-[2] mb-12">{aboutParagraph2}</p>
+              )}
               <p className="font-script text-3xl text-brand-700">{(about?.signature as string) || "Gigi"}</p>
             </div>
           </div>
@@ -151,7 +159,7 @@ export default async function Home() {
       <section className="py-16 sm:py-28 md:py-36 bg-brand-100">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-10 sm:mb-20">
-            <p className="text-[10px] tracking-[0.5em] text-brand-500 mb-6 uppercase">
+            <p className="text-[11px] tracking-[0.5em] text-brand-500 mb-6 uppercase">
               {(twoWays?.eyebrow as string) || "What We Offer"}
             </p>
             <h2 className="text-xl md:text-2xl tracking-[0.25em] font-light text-brand-900 uppercase mb-3">
@@ -167,20 +175,20 @@ export default async function Home() {
                 <Image src={card1Image} alt="Content creation" fill className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-[1.03]" sizes="(max-width: 768px) 100vw, 50vw" />
               </div>
               <h3 className="font-script text-3xl text-brand-900 mb-4">{(twoWays?.card1Title as string) || "Content Creation"}</h3>
-              <p className="text-[13px] text-brand-600 leading-[1.9] mb-8 max-w-xs mx-auto">
+              <p className="text-[15px] text-brand-600 leading-[1.9] mb-8 max-w-xs mx-auto">
                 {(twoWays?.card1Description as string) || "Editorial content days for founders, brands, and tastemakers."}
               </p>
-              <Link href="/contact" className="inline-block border border-brand-900 px-8 py-3 text-[10px] tracking-[0.25em] text-brand-900 hover:bg-brand-900 hover:text-white transition-all">LEARN MORE</Link>
+              <Link href="/contact" className="inline-block border border-brand-900 px-8 py-3 text-[11px] tracking-[0.25em] text-brand-900 hover:bg-brand-900 hover:text-white transition-all">LEARN MORE</Link>
             </div>
             <div className="group text-center">
               <div className="relative aspect-[4/3] overflow-hidden mb-8">
                 <Image src={card2Image} alt="Photo booth" fill className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-[1.03]" sizes="(max-width: 768px) 100vw, 50vw" />
               </div>
               <h3 className="font-script text-3xl text-brand-900 mb-4">{(twoWays?.card2Title as string) || "Photo Booth"}</h3>
-              <p className="text-[13px] text-brand-600 leading-[1.9] mb-8 max-w-xs mx-auto">
+              <p className="text-[15px] text-brand-600 leading-[1.9] mb-8 max-w-xs mx-auto">
                 {(twoWays?.card2Description as string) || "A slow, cinematic take on the classic photo booth."}
               </p>
-              <Link href={(twoWays?.card2Link as string) || "/services"} className="inline-block border border-brand-900 px-8 py-3 text-[10px] tracking-[0.25em] text-brand-900 hover:bg-brand-900 hover:text-white transition-all">LEARN MORE</Link>
+              <Link href={(twoWays?.card2Link as string) || "/services"} className="inline-block border border-brand-900 px-8 py-3 text-[11px] tracking-[0.25em] text-brand-900 hover:bg-brand-900 hover:text-white transition-all">LEARN MORE</Link>
             </div>
           </div>
         </div>
@@ -190,7 +198,7 @@ export default async function Home() {
       <section className="py-16 sm:py-28 md:py-36 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-10">
-            <p className="text-[10px] tracking-[0.5em] text-brand-500 mb-6 uppercase">{(pkgs?.eyebrow as string) || "Investment"}</p>
+            <p className="text-[11px] tracking-[0.5em] text-brand-500 mb-6 uppercase">{(pkgs?.eyebrow as string) || "Investment"}</p>
             <h2 className="font-script text-5xl md:text-6xl text-brand-900">{(pkgs?.heading as string) || "Packages"}</h2>
           </div>
           <PackagesSection
@@ -218,10 +226,10 @@ export default async function Home() {
       {/* ═══ 6 · GET A QUOTE ═══ */}
       <section className="py-16 sm:py-32 md:py-40 bg-brand-900">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center text-white">
-          <p className="text-[10px] tracking-[0.5em] text-brand-500 mb-6 uppercase">{(ctaBlock?.eyebrow as string) || "Let's Create"}</p>
+          <p className="text-[11px] tracking-[0.5em] text-brand-500 mb-6 uppercase">{(ctaBlock?.eyebrow as string) || "Let's Create"}</p>
           <h2 className="font-script text-5xl md:text-7xl mb-5">{(ctaBlock?.heading as string) || "Tell us"}</h2>
           <p className="text-lg md:text-xl tracking-[0.25em] font-extralight uppercase mb-14 text-white/70">{(ctaBlock?.subheading as string) || "About Your Moment"}</p>
-          <Link href={(ctaBlock?.buttonHref as string) || "/contact"} className="inline-block border border-white/40 text-white px-14 py-4 text-[10px] tracking-[0.35em] hover:bg-white hover:text-brand-900 transition-all">
+          <Link href={(ctaBlock?.buttonHref as string) || "/contact"} className="inline-block border border-white/40 text-white px-14 py-4 text-[11px] tracking-[0.35em] hover:bg-white hover:text-brand-900 transition-all">
             {(ctaBlock?.buttonLabel as string) || "GET YOUR QUOTE"}
           </Link>
           <p className="text-[11px] text-white/40 mt-6">+1 (832) 873-7776 &middot; hello@gigisconceptstudio.com</p>
@@ -233,12 +241,12 @@ export default async function Home() {
       <section className="py-16 sm:py-28 md:py-36 bg-brand-50">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-16">
-            <p className="text-[10px] tracking-[0.5em] text-brand-500 mb-6 uppercase">{(galleryBlock?.eyebrow as string) || "Our Work"}</p>
+            <p className="text-[11px] tracking-[0.5em] text-brand-500 mb-6 uppercase">{(galleryBlock?.eyebrow as string) || "Our Work"}</p>
             <h2 className="font-script text-5xl md:text-6xl text-brand-900">{(galleryBlock?.heading as string) || "Gallery"}</h2>
           </div>
           <Gallery />
           <div className="text-center mt-12">
-            <Link href="/gallery" className="inline-block border border-brand-900 px-10 py-3.5 text-[10px] tracking-[0.25em] text-brand-900 hover:bg-brand-900 hover:text-white transition-all">VIEW FULL GALLERY</Link>
+            <Link href="/gallery" className="inline-block border border-brand-900 px-10 py-3.5 text-[11px] tracking-[0.25em] text-brand-900 hover:bg-brand-900 hover:text-white transition-all">VIEW FULL GALLERY</Link>
           </div>
         </div>
       </section>
@@ -248,15 +256,15 @@ export default async function Home() {
       <section id="contact" className="py-16 sm:py-28 md:py-36 bg-brand-200">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-16">
-            <p className="text-[10px] tracking-[0.5em] text-brand-500 mb-6 uppercase">{(contactBlock?.eyebrow as string) || "Get In Touch"}</p>
+            <p className="text-[11px] tracking-[0.5em] text-brand-500 mb-6 uppercase">{(contactBlock?.eyebrow as string) || "Get In Touch"}</p>
             <h2 className="font-script text-5xl md:text-6xl text-brand-900 mb-5">{(contactBlock?.heading as string) || "Contact Us"}</h2>
-            <p className="text-[14px] text-brand-600 max-w-md mx-auto leading-[1.8]">
+            <p className="text-[16px] text-brand-600 max-w-md mx-auto leading-[1.8]">
               {(contactBlock?.description as string) || "Ready to book? Have questions? Fill out the form below and we'll get back to you within 24 hours."}
             </p>
           </div>
           <InquiryForm />
           <div className="text-center mt-16 pt-12 border-t border-brand-400/30">
-            <p className="text-[13px] text-brand-600 mb-3">Or reach us directly at</p>
+            <p className="text-[15px] text-brand-600 mb-3">Or reach us directly at</p>
             <a href={`mailto:${(settings as Record<string, unknown>)?.contactEmail || "hello@gigisconceptstudio.com"}`} className="text-brand-900 underline underline-offset-4 text-lg">
               {(settings as Record<string, unknown>)?.contactEmail as string || "hello@gigisconceptstudio.com"}
             </a>
@@ -273,28 +281,28 @@ export default async function Home() {
           <div className="grid md:grid-cols-3 gap-12 text-center">
             <div>
               <p className="text-3xl font-light text-brand-900 mb-4">Step 1</p>
-              <p className="text-[13px] text-brand-600 leading-[1.9]">
+              <p className="text-[15px] text-brand-600 leading-[1.9]">
                 Shoot us your inquiry with your chosen package and any fun add ons!
                 Dates get locked in after a non-refundable {depositPercent}% deposit is paid and the contract is signed.
               </p>
             </div>
             <div>
               <p className="text-3xl font-light text-brand-900 mb-4">Step 2</p>
-              <p className="text-[13px] text-brand-600 leading-[1.9]">
+              <p className="text-[15px] text-brand-600 leading-[1.9]">
                 As your event date gets closer, we&apos;ll send you a questionnaire about a
                 month before your event to nail down the little details!
               </p>
             </div>
             <div>
               <p className="text-3xl font-light text-brand-900 mb-4">Step 3</p>
-              <p className="text-[13px] text-brand-600 leading-[1.9]">
+              <p className="text-[15px] text-brand-600 leading-[1.9]">
                 Let us handle the stress (and the fun!) We&apos;ll ensure that everyone has an
                 incredible time at your event!
               </p>
             </div>
           </div>
           <div className="text-center mt-12">
-            <Link href="/contact" className="inline-block bg-brand-500 text-white px-8 py-3 text-[10px] tracking-[0.25em] hover:bg-brand-700 transition-colors">
+            <Link href="/contact" className="inline-block bg-brand-500 text-white px-8 py-3 text-[11px] tracking-[0.25em] hover:bg-brand-700 transition-colors">
               INQUIRE NOW
             </Link>
           </div>
@@ -305,7 +313,7 @@ export default async function Home() {
       <section className="py-14 sm:py-24 md:py-32 bg-brand-100">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-14">
-            <p className="text-[10px] tracking-[0.5em] text-brand-500 mb-5 uppercase">Common Questions</p>
+            <p className="text-[11px] tracking-[0.5em] text-brand-500 mb-5 uppercase">Common Questions</p>
             <h2 className="font-script text-5xl md:text-6xl text-brand-900">FAQ</h2>
           </div>
           <div className="space-y-6">
@@ -323,7 +331,7 @@ export default async function Home() {
                   {faq.q}
                   <span className="text-brand-500 group-open:rotate-45 transition-transform text-xl">+</span>
                 </summary>
-                <div className="px-6 pb-5 text-[13px] text-brand-600 leading-[1.9]">{faq.a}</div>
+                <div className="px-6 pb-5 text-[15px] text-brand-600 leading-[1.9]">{faq.a}</div>
               </details>
             ))}
           </div>

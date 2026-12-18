@@ -106,7 +106,7 @@ export function PackageToggle() {
                 </p>
               )}
               <p
-                className={`text-[10px] tracking-[0.2em] mb-2 ${
+                className={`text-[11px] tracking-[0.2em] mb-2 ${
                   pkg.featured ? "text-brand-500" : "text-brand-600"
                 }`}
               >

@@ -52,7 +52,7 @@ export default async function BlogPage({
     <>
       <section className="bg-brand-200 py-20">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <p className="text-[10px] tracking-[0.5em] text-brand-500 mb-4 uppercase">
+          <p className="text-[11px] tracking-[0.5em] text-brand-500 mb-4 uppercase">
             Insights &amp; Inspiration
           </p>
           <h1 className="font-script text-5xl md:text-7xl text-brand-900">Blog</h1>
@@ -67,7 +67,7 @@ export default async function BlogPage({
               <Link
                 key={cat.value}
                 href={cat.value ? `/blog?category=${cat.value}` : "/blog"}
-                className={`px-5 py-2 text-[10px] tracking-[0.2em] uppercase transition-colors ${
+                className={`px-5 py-2 text-[11px] tracking-[0.2em] uppercase transition-colors ${
                   (category || "") === cat.value
                     ? "bg-brand-900 text-white"
                     : "bg-brand-100 text-brand-900 hover:bg-brand-200"
@@ -82,7 +82,7 @@ export default async function BlogPage({
           {posts.docs.length === 0 ? (
             <div className="text-center py-20">
               <p className="font-script text-3xl text-brand-900 mb-4">Coming Soon</p>
-              <p className="text-[14px] text-brand-600">
+              <p className="text-[16px] text-brand-600">
                 New blog posts are on the way. Check back soon for wedding tips,
                 event guides, and behind-the-scenes content.
               </p>
@@ -112,14 +112,14 @@ export default async function BlogPage({
                       ) : null;
                     })()}
                   </div>
-                  <p className="text-[10px] tracking-[0.2em] text-brand-500 uppercase mb-2">
+                  <p className="text-[11px] tracking-[0.2em] text-brand-500 uppercase mb-2">
                     {post.category?.replace("-", " ")}
                   </p>
                   <h2 className="text-xl text-brand-900 mb-2 group-hover:text-brand-700 transition-colors">
                     {post.title}
                   </h2>
                   {post.excerpt && (
-                    <p className="text-[13px] text-brand-600 leading-[1.8] line-clamp-3">
+                    <p className="text-[15px] text-brand-600 leading-[1.8] line-clamp-3">
                       {plainExcerpt(post.excerpt, post.title)}
                     </p>
                   )}

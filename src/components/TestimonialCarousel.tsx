@@ -68,24 +68,27 @@ export function TestimonialCarousel({
           {item.quote}
         </p>
         <div className="w-14 h-px bg-brand-400 mx-auto mb-6" />
-        <p className="text-[10px] tracking-[0.35em] text-brand-600 uppercase">
+        <p className="text-[11px] tracking-[0.35em] text-brand-600 uppercase">
           {item.author} &middot; {item.event}
         </p>
       </div>
 
       {items.length > 1 && (
-        <div className="flex justify-center gap-2 mt-10">
+        <div className="flex justify-center gap-1 mt-10">
           {items.map((_, i) => (
             <button
               key={i}
               onClick={() => goTo(i)}
               aria-label={`Go to testimonial ${i + 1}`}
-              className={`w-2 h-2 rounded-full transition-all ${
-                i === current
-                  ? "bg-brand-900 w-6"
-                  : "bg-brand-400/40 hover:bg-brand-400"
-              }`}
-            />
+              aria-current={i === current}
+              className="group flex items-center justify-center min-h-6 min-w-6 p-0"
+            >
+              <span
+                className={`block h-1.5 rounded-full transition-all ${
+                  i === current ? "w-5 bg-brand-900" : "w-1.5 bg-brand-400 group-hover:bg-brand-600"
+                }`}
+              />
+            </button>
           ))}
         </div>
       )}

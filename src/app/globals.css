@@ -3,8 +3,8 @@
 @theme inline {
   --color-brand-900: #3A2D28;
   --color-brand-700: #76220B;
-  --color-brand-600: #AA8374;
-  --color-brand-500: #CBA08D;
+  --color-brand-600: #82604F; /* was #AA8374: too faint to read on cream */
+  --color-brand-500: #9C7462; /* was #CBA08D: too faint to read on cream */
   --color-brand-400: #D1C7BD;
   --color-brand-200: #EBE3DB;
   --color-brand-100: #F1EDE6;
@@ -129,3 +129,9 @@
   color: var(--color-brand-700);
   text-decoration: underline;
 }
+
+/* The darker 500/600 browns are for light backgrounds. On the dark brown
+   sections (footer, "Popular" card, banners) keep the original lighter
+   shades, which read better there. */
+.bg-brand-900 .text-brand-500 { color: #CBA08D; }
+.bg-brand-900 .text-brand-600 { color: #AA8374; }

@@ -60,7 +60,7 @@ export default function BookConsultPage() {
       <section className="py-28 md:py-36 bg-white">
         <div className="max-w-2xl mx-auto px-6 text-center">
           <h1 className="font-script text-5xl text-brand-900 mb-6">You&apos;re Booked!</h1>
-          <p className="text-[14px] text-brand-600 leading-[1.8]">
+          <p className="text-[16px] text-brand-600 leading-[1.8]">
             Your 15-minute consultation has been scheduled. We&apos;ll send a confirmation
             to your email shortly. Looking forward to chatting with you!
           </p>
@@ -73,14 +73,14 @@ export default function BookConsultPage() {
     <>
       <section className="bg-brand-200 py-20">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <p className="text-[10px] tracking-[0.5em] text-brand-500 mb-4 uppercase">Let&apos;s Chat</p>
+          <p className="text-[11px] tracking-[0.5em] text-brand-500 mb-4 uppercase">Let&apos;s Chat</p>
           <h1 className="font-script text-5xl md:text-7xl text-brand-900">Book a Consultation</h1>
         </div>
       </section>
 
       <section className="py-24 bg-white">
         <div className="max-w-lg mx-auto px-6">
-          <p className="text-[14px] text-brand-600 text-center mb-10 leading-[1.8]">
+          <p className="text-[16px] text-brand-600 text-center mb-10 leading-[1.8]">
             Schedule a free 15-minute consultation to discuss your event,
             our packages, and how we can bring your vision to life.
           </p>
@@ -168,7 +168,7 @@ export default function BookConsultPage() {
             <button
               type="submit"
               disabled={status === "loading"}
-              className="w-full bg-brand-900 text-white py-3.5 text-[10px] tracking-[0.25em] hover:bg-brand-700 transition-colors disabled:opacity-50"
+              className="w-full bg-brand-900 text-white py-3.5 text-[11px] tracking-[0.25em] hover:bg-brand-700 transition-colors disabled:opacity-50"
             >
               {status === "loading" ? "BOOKING..." : "BOOK CONSULTATION"}
             </button>

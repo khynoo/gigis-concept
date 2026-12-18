@@ -91,7 +91,7 @@ export async function PackagesDisplay({ service }: { service: "content" | "booth
               {isContent ? (
                 <Link
                   href="/contact"
-                  className={`inline-block px-6 py-2.5 text-[10px] tracking-[0.2em] transition-colors ${
+                  className={`inline-block px-6 py-2.5 text-[11px] tracking-[0.2em] transition-colors ${
                     pkg.isFeatured ? "bg-white text-brand-900 hover:bg-brand-100" : "bg-brand-900 text-white hover:bg-brand-700"
                   }`}
                 >

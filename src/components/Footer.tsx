@@ -13,6 +13,8 @@ const defaultLinks: FooterLink[] = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
+  { href: "/gallery", label: "Gallery" },
+  { href: "/blog", label: "Blog" },
   { href: "/pricing", label: "Build Your Quote" },
   { href: "/contact", label: "Inquire" },
 ];
@@ -22,6 +24,7 @@ interface FooterProps {
   logoUrl?: string;
   tagline?: string;
   contactEmail?: string;
+  phone?: string;
   instagramUrl?: string;
   tiktokUrl?: string;
 }
@@ -31,11 +34,15 @@ export function Footer({
   logoUrl,
   tagline = "Editorial content and a timeless photo-booth experience, quietly crafted, beautifully delivered.",
   contactEmail = "hello@gigisconceptstudio.com",
+  phone = "+1 (832) 873-7776",
   instagramUrl = "https://www.instagram.com/gigisconcept.studio/",
-  tiktokUrl = "https://tiktok.com",
+  tiktokUrl, // no default: it used to link to tiktok.com's homepage
 }: FooterProps) {
   const pathname = usePathname();
-  const footerLinks = links && links.length > 0 ? links : defaultLinks;
+  const footerLinks = withGalleryAndBlog(
+    // The client portal is only a "Coming Soon" page for now, so hide it.
+    (links && links.length > 0 ? links : defaultLinks).filter((l) => !l.href.startsWith("/portal")),
+  );
   const logo = logoUrl || "/logo.png";
 
   if (pathname.startsWith("/admin")) return null;
@@ -63,7 +70,10 @@ export function Footer({
           {/* Contact */}
           <div>
             <p className="text-xs tracking-[0.2em] text-brand-500 mb-4">GET IN TOUCH</p>
-            <p className="text-sm mb-4">{contactEmail}</p>
+            <a href={`mailto:${contactEmail}`} className="block text-sm mb-2 hover:text-white transition-colors">{contactEmail}</a>
+            {phone && (
+              <a href={`tel:${phone.replace(/[^\d+]/g, "")}`} className="block text-sm mb-4 hover:text-white transition-colors">{phone}</a>
+            )}
             <div className="flex gap-4">
               {instagramUrl && (
                 <a href={instagramUrl} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="hover:text-white transition-colors">
@@ -87,4 +97,16 @@ export function Footer({
       </div>
     </footer>
   );
+}
+
+/** Make sure Gallery and Blog are in the footer, placed after Services. */
+function withGalleryAndBlog(links: FooterLink[]): FooterLink[] {
+  const missing = [
+    { href: "/gallery", label: "Gallery" },
+    { href: "/blog", label: "Blog" },
+  ].filter((m) => !links.some((l) => l.href === m.href));
+  if (missing.length === 0) return links;
+  const at = links.findIndex((l) => l.href === "/services");
+  const i = at === -1 ? links.length : at + 1;
+  return [...links.slice(0, i), ...missing, ...links.slice(i)];
 }

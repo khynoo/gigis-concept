@@ -85,7 +85,7 @@ export function Navbar({
           <div className="lg:hidden bg-brand-50 border-t border-brand-200 pb-6">
             {navLinks.map((link) => (
               <Link key={link.href} href={link.href} onClick={() => setOpen(false)}
-                className={`block px-6 py-3.5 text-[14px] tracking-[0.1em] border-b border-brand-100 ${pathname === link.href ? "text-brand-700 font-medium" : "text-brand-900"}`}>
+                className={`block px-6 py-3.5 text-[16px] tracking-[0.1em] border-b border-brand-100 ${pathname === link.href ? "text-brand-700 font-medium" : "text-brand-900"}`}>
                 {link.label}
               </Link>
             ))}

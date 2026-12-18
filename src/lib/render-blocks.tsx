@@ -47,7 +47,7 @@ function HeroBlock({ b }: { b: Block }) {
         <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/50 z-10" />
       </div>
       <div className="relative z-10 max-w-2xl mx-auto px-4 sm:px-6 text-center text-white py-12 sm:py-20">
-        <p className="text-[10px] md:text-[11px] tracking-[0.5em] text-white/60 mb-10 uppercase">
+        <p className="text-[11px] md:text-[11px] tracking-[0.5em] text-white/60 mb-10 uppercase">
           {b.subtitle || "Content Creation · Luxury Photo Booth"}
         </p>
         <h1 className="font-script text-5xl sm:text-6xl md:text-[6.5rem] leading-[0.85] mb-4 sm:mb-5">
@@ -56,14 +56,14 @@ function HeroBlock({ b }: { b: Block }) {
         <p className="text-xl sm:text-2xl md:text-4xl tracking-[0.2em] sm:tracking-[0.3em] font-extralight uppercase mb-8 sm:mb-12 text-white/90">
           {b.subheading || "Moments"}
         </p>
-        <p className="text-[13px] md:text-[15px] text-white/70 max-w-sm mx-auto mb-8 sm:mb-16 leading-[1.9]">
+        <p className="text-[15px] md:text-[15px] text-white/70 max-w-sm mx-auto mb-8 sm:mb-16 leading-[1.9]">
           {b.tagline || "Editorial content and a timeless photo-booth experience, quietly crafted, beautifully delivered."}
         </p>
         <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center w-full sm:w-auto">
-          <Link href={b.ctaPrimaryHref || "/services"} className="w-full sm:w-auto text-center bg-white text-brand-900 px-8 sm:px-10 py-3.5 sm:py-4 text-[10px] tracking-[0.25em] sm:tracking-[0.3em] hover:bg-brand-200 transition-colors">
+          <Link href={b.ctaPrimaryHref || "/services"} className="w-full sm:w-auto text-center bg-white text-brand-900 px-8 sm:px-10 py-3.5 sm:py-4 text-[11px] tracking-[0.25em] sm:tracking-[0.3em] hover:bg-brand-200 transition-colors">
             {b.ctaPrimaryLabel || "EXPLORE SERVICES"}
           </Link>
-          <Link href={b.ctaSecondaryHref || "/contact"} className="w-full sm:w-auto text-center border border-white/40 text-white px-8 sm:px-10 py-3.5 sm:py-4 text-[10px] tracking-[0.25em] sm:tracking-[0.3em] hover:bg-white hover:text-brand-900 transition-all">
+          <Link href={b.ctaSecondaryHref || "/contact"} className="w-full sm:w-auto text-center border border-white/40 text-white px-8 sm:px-10 py-3.5 sm:py-4 text-[11px] tracking-[0.25em] sm:tracking-[0.3em] hover:bg-white hover:text-brand-900 transition-all">
             {b.ctaSecondaryLabel || "INQUIRE"}
           </Link>
         </div>
@@ -83,11 +83,11 @@ function AboutSplitBlock({ b }: { b: Block }) {
             <Image src={imgUrl} alt={getMediaAlt(b.image) || "Gigi, Founder"} width={800} height={533} className="w-full h-auto grayscale group-hover:grayscale-0 transition-all duration-700" priority />
           </div>
           <div className="text-center md:text-left">
-            <p className="text-[10px] tracking-[0.5em] text-brand-500 mb-7 uppercase">{b.eyebrow || "The Studio"}</p>
+            <p className="text-[11px] tracking-[0.5em] text-brand-500 mb-7 uppercase">{b.eyebrow || "The Studio"}</p>
             <h2 className="font-script text-[2rem] sm:text-[2.4rem] md:text-[3rem] text-brand-900 leading-[1.15] mb-2">{b.heading1 || "Quiet luxury,"}</h2>
             <h2 className="font-script text-[2rem] sm:text-[2.4rem] md:text-[3rem] text-brand-900 leading-[1.15] mb-6 sm:mb-10">{b.heading2 || "captured on camera."}</h2>
-            <p className="text-[14px] text-brand-600 leading-[2] mb-5">{b.paragraph1 || "Gigi's Concept is a boutique content & photo-booth studio based in Dallas, serving clients across Texas and beyond."}</p>
-            <p className="text-[14px] text-brand-600 leading-[2] mb-12">{b.paragraph2 || "Every shoot is treated like a small cover story, because the best moments rarely shout. They whisper."}</p>
+            <p className="text-[16px] text-brand-600 leading-[2] mb-5">{b.paragraph1 || "Gigi's Concept is a boutique content & photo-booth studio based in Dallas, serving clients across Texas and beyond."}</p>
+            <p className="text-[16px] text-brand-600 leading-[2] mb-12">{b.paragraph2 || "Every shoot is treated like a small cover story, because the best moments rarely shout. They whisper."}</p>
             <p className="font-script text-3xl text-brand-700">{b.signature || "Gigi"}</p>
           </div>
         </div>
@@ -104,7 +104,7 @@ function TwoWaysBlock({ b }: { b: Block }) {
     <section className="py-16 sm:py-28 md:py-36 bg-brand-100">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-10 sm:mb-20">
-          <p className="text-[10px] tracking-[0.5em] text-brand-500 mb-6 uppercase">{b.eyebrow || "What We Offer"}</p>
+          <p className="text-[11px] tracking-[0.5em] text-brand-500 mb-6 uppercase">{b.eyebrow || "What We Offer"}</p>
           <h2 className="text-xl md:text-2xl tracking-[0.25em] font-light text-brand-900 uppercase mb-3">{b.heading || "Two Ways To"}</h2>
           <p className="font-script text-5xl md:text-6xl text-brand-900">{b.subheading || "work together"}</p>
         </div>
@@ -118,8 +118,8 @@ function TwoWaysBlock({ b }: { b: Block }) {
                 <Image src={card.img} alt={card.title} fill className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-[1.03]" sizes="(max-width: 768px) 100vw, 50vw" />
               </div>
               <h3 className="font-script text-3xl text-brand-900 mb-4">{card.title}</h3>
-              <p className="text-[13px] text-brand-600 leading-[1.9] mb-8 max-w-xs mx-auto">{card.desc}</p>
-              <Link href={card.link} className="mt-auto self-center inline-block border border-brand-900 px-8 py-3 text-[10px] tracking-[0.25em] text-brand-900 hover:bg-brand-900 hover:text-white transition-all">LEARN MORE</Link>
+              <p className="text-[15px] text-brand-600 leading-[1.9] mb-8 max-w-xs mx-auto">{card.desc}</p>
+              <Link href={card.link} className="mt-auto self-center inline-block border border-brand-900 px-8 py-3 text-[11px] tracking-[0.25em] text-brand-900 hover:bg-brand-900 hover:text-white transition-all">LEARN MORE</Link>
             </div>
           ))}
         </div>
@@ -134,7 +134,7 @@ function PackagesToggleBlock({ b, depositPercent }: { b: Block; depositPercent?:
     <section className="py-16 sm:py-28 md:py-36 bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-10">
-          <p className="text-[10px] tracking-[0.5em] text-brand-500 mb-6 uppercase">{b.eyebrow || "Investment"}</p>
+          <p className="text-[11px] tracking-[0.5em] text-brand-500 mb-6 uppercase">{b.eyebrow || "Investment"}</p>
           <h2 className="font-script text-5xl md:text-6xl text-brand-900">{b.heading || "Packages"}</h2>
         </div>
         <PackagesSection
@@ -153,10 +153,10 @@ function CTABlock({ b, contactInfo }: { b: Block; contactInfo?: string }) {
   return (
     <section className={`py-16 sm:py-32 md:py-40 ${isDark ? "bg-brand-900" : "bg-brand-100"}`}>
       <div className="max-w-2xl mx-auto px-4 sm:px-6 text-center">
-        <p className={`text-[10px] tracking-[0.5em] mb-6 uppercase ${isDark ? "text-brand-500" : "text-brand-500"}`}>{b.eyebrow || "Let's Create"}</p>
+        <p className={`text-[11px] tracking-[0.5em] mb-6 uppercase ${isDark ? "text-brand-500" : "text-brand-500"}`}>{b.eyebrow || "Let's Create"}</p>
         <h2 className={`font-script text-5xl md:text-7xl mb-5 ${isDark ? "text-white" : "text-brand-900"}`}>{b.heading || "Tell us"}</h2>
         <p className={`text-lg md:text-xl tracking-[0.25em] font-extralight uppercase mb-14 ${isDark ? "text-white/70" : "text-brand-600"}`}>{b.subheading || "About Your Moment"}</p>
-        <Link href={b.buttonHref || "/contact"} className={`inline-block border px-14 py-4 text-[10px] tracking-[0.35em] transition-all ${isDark ? "border-white/40 text-white hover:bg-white hover:text-brand-900" : "border-brand-900 text-brand-900 hover:bg-brand-900 hover:text-white"}`}>
+        <Link href={b.buttonHref || "/contact"} className={`inline-block border px-14 py-4 text-[11px] tracking-[0.35em] transition-all ${isDark ? "border-white/40 text-white hover:bg-white hover:text-brand-900" : "border-brand-900 text-brand-900 hover:bg-brand-900 hover:text-white"}`}>
           {b.buttonLabel || "GET YOUR QUOTE"}
         </Link>
         {contactInfo && <p className={`text-[11px] mt-6 ${isDark ? "text-white/40" : "text-brand-500"}`}>{contactInfo}</p>}
@@ -177,13 +177,13 @@ function GallerySectionBlock({ b }: { b: Block }) {
     <section className="py-16 sm:py-28 md:py-36 bg-brand-50">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-16">
-          <p className="text-[10px] tracking-[0.5em] text-brand-500 mb-6 uppercase">{b.eyebrow || "Our Work"}</p>
+          <p className="text-[11px] tracking-[0.5em] text-brand-500 mb-6 uppercase">{b.eyebrow || "Our Work"}</p>
           <h2 className="font-script text-5xl md:text-6xl text-brand-900">{b.heading || "Gallery"}</h2>
         </div>
         <Gallery items={cmsPhotos.length > 0 ? cmsPhotos : undefined} />
         {b.showFullGalleryLink !== false && (
           <div className="text-center mt-12">
-            <Link href="/gallery" className="inline-block border border-brand-900 px-10 py-3.5 text-[10px] tracking-[0.25em] text-brand-900 hover:bg-brand-900 hover:text-white transition-all">VIEW FULL GALLERY</Link>
+            <Link href="/gallery" className="inline-block border border-brand-900 px-10 py-3.5 text-[11px] tracking-[0.25em] text-brand-900 hover:bg-brand-900 hover:text-white transition-all">VIEW FULL GALLERY</Link>
           </div>
         )}
       </div>
@@ -198,13 +198,13 @@ function ContactSectionBlock({ b, contactEmail }: { b: Block; contactEmail?: str
     <section id="contact" className="py-16 sm:py-28 md:py-36 bg-brand-200">
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-16">
-          <p className="text-[10px] tracking-[0.5em] text-brand-500 mb-6 uppercase">{b.eyebrow || "Get In Touch"}</p>
+          <p className="text-[11px] tracking-[0.5em] text-brand-500 mb-6 uppercase">{b.eyebrow || "Get In Touch"}</p>
           <h2 className="font-script text-5xl md:text-6xl text-brand-900 mb-5">{b.heading || "Contact Us"}</h2>
-          <p className="text-[14px] text-brand-600 max-w-md mx-auto leading-[1.8]">{b.description || "Ready to book? Have questions? Fill out the form below and we'll get back to you within 24 hours."}</p>
+          <p className="text-[16px] text-brand-600 max-w-md mx-auto leading-[1.8]">{b.description || "Ready to book? Have questions? Fill out the form below and we'll get back to you within 24 hours."}</p>
         </div>
         <InquiryForm />
         <div className="text-center mt-16 pt-12 border-t border-brand-400/30">
-          <p className="text-[13px] text-brand-600 mb-3">Or reach us directly at</p>
+          <p className="text-[15px] text-brand-600 mb-3">Or reach us directly at</p>
           <a href={`mailto:${email}`} className="text-brand-900 underline underline-offset-4 text-lg">{email}</a>
         </div>
       </div>
@@ -225,12 +225,12 @@ function StepsBlock({ b }: { b: Block }) {
           {steps.map((step, i) => (
             <div key={i}>
               <p className="text-3xl font-light text-brand-900 mb-4">{step.title || `Step ${i + 1}`}</p>
-              <p className="text-[13px] text-brand-600 leading-[1.9]">{step.description}</p>
+              <p className="text-[15px] text-brand-600 leading-[1.9]">{step.description}</p>
             </div>
           ))}
         </div>
         <div className="text-center mt-12">
-          <Link href="/contact" className="inline-block bg-brand-500 text-white px-8 py-3 text-[10px] tracking-[0.25em] hover:bg-brand-700 transition-colors">INQUIRE NOW</Link>
+          <Link href="/contact" className="inline-block bg-brand-500 text-white px-8 py-3 text-[11px] tracking-[0.25em] hover:bg-brand-700 transition-colors">INQUIRE NOW</Link>
         </div>
       </div>
     </section>
@@ -244,7 +244,7 @@ function FAQBlock({ b }: { b: Block }) {
     <section className="py-14 sm:py-24 md:py-32 bg-brand-100">
       <div className="max-w-3xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-14">
-          <p className="text-[10px] tracking-[0.5em] text-brand-500 mb-5 uppercase">Common Questions</p>
+          <p className="text-[11px] tracking-[0.5em] text-brand-500 mb-5 uppercase">Common Questions</p>
           <h2 className="font-script text-5xl md:text-6xl text-brand-900">{b.heading || "FAQ"}</h2>
         </div>
         <div className="space-y-6">
@@ -254,7 +254,7 @@ function FAQBlock({ b }: { b: Block }) {
                 {faq.question}
                 <span className="text-brand-500 group-open:rotate-45 transition-transform text-xl">+</span>
               </summary>
-              <div className="px-6 pb-5 text-[13px] text-brand-600 leading-[1.9]">{faq.answer}</div>
+              <div className="px-6 pb-5 text-[15px] text-brand-600 leading-[1.9]">{faq.answer}</div>
             </details>
           ))}
         </div>

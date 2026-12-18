@@ -132,7 +132,7 @@ export function PopupManager() {
 
         {/* Offer badge */}
         {active.offerLabel && (
-          <div className="absolute top-4 left-4 z-10 bg-brand-900 text-white text-[10px] tracking-[0.15em] px-3 py-1.5 rounded-full">{active.offerLabel}</div>
+          <div className="absolute top-4 left-4 z-10 bg-brand-900 text-white text-[11px] tracking-[0.15em] px-3 py-1.5 rounded-full">{active.offerLabel}</div>
         )}
 
         {/* Image */}
@@ -145,11 +145,11 @@ export function PopupManager() {
         {/* Content */}
         <div className="p-6 sm:p-8 text-center">
           {active.heading && <h3 className="font-script text-3xl text-brand-900 mb-3">{active.heading}</h3>}
-          {active.body && <p className="text-[14px] text-brand-600 leading-[1.8] mb-6">{active.body}</p>}
+          {active.body && <p className="text-[16px] text-brand-600 leading-[1.8] mb-6">{active.body}</p>}
 
           {active.discountCode && (
             <div className="mb-6">
-              <p className="text-[10px] tracking-[0.2em] text-brand-500 uppercase mb-2">Your code</p>
+              <p className="text-[11px] tracking-[0.2em] text-brand-500 uppercase mb-2">Your code</p>
               <button
                 onClick={() => { navigator.clipboard.writeText(active.discountCode!); setCopied(true); setTimeout(() => setCopied(false), 2000); }}
                 className="inline-block border-2 border-dashed border-brand-400 px-6 py-2 text-lg tracking-[0.15em] text-brand-900 font-medium hover:border-brand-900 transition-colors"
@@ -160,7 +160,7 @@ export function PopupManager() {
           )}
 
           {active.ctaLabel && active.ctaHref && (
-            <a href={active.ctaHref} onClick={() => setActive(null)} className="inline-block bg-brand-900 text-white px-8 py-3 text-[10px] tracking-[0.25em] hover:bg-brand-700 transition-colors">
+            <a href={active.ctaHref} onClick={() => setActive(null)} className="inline-block bg-brand-900 text-white px-8 py-3 text-[11px] tracking-[0.25em] hover:bg-brand-700 transition-colors">
               {active.ctaLabel}
             </a>
           )}

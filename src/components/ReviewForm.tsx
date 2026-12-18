@@ -49,7 +49,7 @@ export function ReviewForm({
           <h1 className="font-script text-5xl text-brand-900 mb-6">
             {successHeading || "Thank You!"}
           </h1>
-          <p className="text-[14px] text-brand-600 leading-[1.8]">
+          <p className="text-[16px] text-brand-600 leading-[1.8]">
             {successMessage || "Your review has been submitted and is pending approval. We truly appreciate you taking the time to share your experience."}
           </p>
         </div>
@@ -61,7 +61,7 @@ export function ReviewForm({
     <>
       <section className="bg-brand-200 py-20">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <p className="text-[10px] tracking-[0.5em] text-brand-500 mb-4 uppercase">
+          <p className="text-[11px] tracking-[0.5em] text-brand-500 mb-4 uppercase">
             {eyebrow || "Share Your Experience"}
           </p>
           <h1 className="font-script text-5xl md:text-7xl text-brand-900">
@@ -72,7 +72,7 @@ export function ReviewForm({
 
       <section className="py-24 bg-white">
         <div className="max-w-lg mx-auto px-6">
-          <p className="text-[14px] text-brand-600 text-center mb-10 leading-[1.8]">
+          <p className="text-[16px] text-brand-600 text-center mb-10 leading-[1.8]">
             {description || "We'd love to hear about your experience with Gigi's Concept. Your feedback means the world to us."}
           </p>
           <form onSubmit={handleSubmit} className="space-y-5">
@@ -129,7 +129,7 @@ export function ReviewForm({
             <button
               type="submit"
               disabled={status === "loading"}
-              className="w-full bg-brand-900 text-white py-3.5 text-[10px] tracking-[0.25em] hover:bg-brand-700 transition-colors disabled:opacity-50"
+              className="w-full bg-brand-900 text-white py-3.5 text-[11px] tracking-[0.25em] hover:bg-brand-700 transition-colors disabled:opacity-50"
             >
               {status === "loading" ? "SUBMITTING..." : "SUBMIT REVIEW"}
             </button>

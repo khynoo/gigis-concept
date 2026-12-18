@@ -116,6 +116,7 @@ export default async function FrontendLayout({
           logoUrl={logoUrl}
           tagline={s?.tagline || undefined}
           contactEmail={s?.contactEmail || undefined}
+          phone={s?.phone || undefined}
           instagramUrl={s?.instagramUrl || undefined}
           tiktokUrl={s?.tiktokUrl || undefined}
         />

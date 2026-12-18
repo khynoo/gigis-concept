@@ -81,18 +81,23 @@ export function HeroCarousel({ slides: slidesProp }: { slides?: HeroSlide[] } = 
       })}
 
       {/* Dots */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-2.5">
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-1">
         {slides.map((_, i) => (
           <button
             key={i}
             onClick={() => setCurrent(i)}
             aria-label={`Go to slide ${i + 1}`}
-            className={`w-2 h-2 rounded-full transition-all duration-300 ${
-              i === current
-                ? "bg-white w-6"
-                : "bg-white/40 hover:bg-white/70"
-            }`}
-          />
+            aria-current={i === current}
+            className="group flex items-center justify-center min-h-6 min-w-6 p-0"
+          >
+            {/* Small visible dot inside a 24px tap area (the global 44px
+                button minimum made these render as big grey circles). */}
+            <span
+              className={`block h-1.5 rounded-full transition-all duration-300 ${
+                i === current ? "w-5 bg-white" : "w-1.5 bg-white/50 group-hover:bg-white/80"
+              }`}
+            />
+          </button>
         ))}
       </div>
 

@@ -40,7 +40,7 @@ export default function InvoicePayPage() {
         <div className="max-w-2xl mx-auto px-6 text-center">
           <h1 className="font-script text-5xl text-brand-900 mb-6">Invoice Not Found</h1>
           <p className="text-brand-600 mb-8">This link may be invalid. Please contact us.</p>
-          <Link href="/contact" className="bg-brand-900 text-white px-8 py-3 text-[10px] tracking-[0.25em]">CONTACT US</Link>
+          <Link href="/contact" className="bg-brand-900 text-white px-8 py-3 text-[11px] tracking-[0.25em]">CONTACT US</Link>
         </div>
       </section>
     );
@@ -59,7 +59,7 @@ export default function InvoicePayPage() {
     <section className="py-20 bg-white">
       <div className="max-w-2xl mx-auto px-6">
         <div className="text-center mb-12">
-          <p className="text-[10px] tracking-[0.5em] text-brand-500 mb-4 uppercase">
+          <p className="text-[11px] tracking-[0.5em] text-brand-500 mb-4 uppercase">
             {invoice.isDeposit ? "Deposit Invoice" : "Invoice"}
           </p>
           <h1 className="font-script text-5xl text-brand-900 mb-2">Invoice #{invoice.invoiceNumber}</h1>
@@ -74,8 +74,8 @@ export default function InvoicePayPage() {
             <table className="w-full text-sm mb-6">
               <thead>
                 <tr className="border-b border-brand-200">
-                  <th className="text-left py-2 text-brand-500 text-[10px] tracking-[0.15em] uppercase">Item</th>
-                  <th className="text-right py-2 text-brand-500 text-[10px] tracking-[0.15em] uppercase">Amount</th>
+                  <th className="text-left py-2 text-brand-500 text-[11px] tracking-[0.15em] uppercase">Item</th>
+                  <th className="text-right py-2 text-brand-500 text-[11px] tracking-[0.15em] uppercase">Amount</th>
                 </tr>
               </thead>
               <tbody>
@@ -123,7 +123,7 @@ export default function InvoicePayPage() {
               </p>
               <button
                 onClick={() => alert("Stripe integration coming soon. For now, contact hello@gigisconceptstudio.com to arrange payment.")}
-                className="bg-brand-900 text-white px-14 py-4 text-[10px] tracking-[0.3em] hover:bg-brand-700 transition-colors"
+                className="bg-brand-900 text-white px-14 py-4 text-[11px] tracking-[0.3em] hover:bg-brand-700 transition-colors"
               >
                 PAY {fmt(invoice.balanceCents)}
               </button>

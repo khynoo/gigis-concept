@@ -77,9 +77,34 @@ describe("Footer", () => {
   });
 
   it("shows social media links", () => {
-    render(<Footer />);
+    render(<Footer tiktokUrl="https://www.tiktok.com/@example" />);
     expect(screen.getByLabelText("Instagram")).toBeInTheDocument();
-    expect(screen.getByLabelText("TikTok")).toBeInTheDocument();
+    expect(screen.getByLabelText("TikTok")).toHaveAttribute("href", "https://www.tiktok.com/@example");
+  });
+
+  it("hides TikTok when no TikTok address is set", () => {
+    render(<Footer />);
+    expect(screen.queryByLabelText("TikTok")).not.toBeInTheDocument();
+  });
+
+  it("hides the Client Portal link and adds Gallery and Blog", () => {
+    render(
+      <Footer
+        links={[
+          { href: "/about", label: "About" },
+          { href: "/services", label: "Services" },
+          { href: "/portal", label: "Client Portal" },
+        ]}
+      />,
+    );
+    expect(screen.queryByText("Client Portal")).not.toBeInTheDocument();
+    expect(screen.getByText("Gallery")).toHaveAttribute("href", "/gallery");
+    expect(screen.getByText("Blog")).toHaveAttribute("href", "/blog");
+  });
+
+  it("shows the phone number as a tap-to-call link", () => {
+    render(<Footer />);
+    expect(screen.getByText("+1 (832) 873-7776")).toHaveAttribute("href", "tel:+18328737776");
   });
 
   it("shows default tagline when no tagline prop", () => {

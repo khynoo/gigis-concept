@@ -55,7 +55,7 @@ export default function ContractSignPage() {
         <div className="max-w-2xl mx-auto px-6 text-center">
           <h1 className="font-script text-5xl text-brand-900 mb-6">Contract Not Found</h1>
           <p className="text-brand-600 mb-8">This link may be invalid. Please contact us.</p>
-          <Link href="/contact" className="bg-brand-900 text-white px-8 py-3 text-[10px] tracking-[0.25em]">CONTACT US</Link>
+          <Link href="/contact" className="bg-brand-900 text-white px-8 py-3 text-[11px] tracking-[0.25em]">CONTACT US</Link>
         </div>
       </section>
     );
@@ -76,7 +76,7 @@ export default function ContractSignPage() {
     <section className="py-20 bg-white">
       <div className="max-w-2xl mx-auto px-6">
         <div className="text-center mb-12">
-          <p className="text-[10px] tracking-[0.5em] text-brand-500 mb-4 uppercase">Service Agreement</p>
+          <p className="text-[11px] tracking-[0.5em] text-brand-500 mb-4 uppercase">Service Agreement</p>
           <h1 className="font-script text-5xl text-brand-900 mb-2">Your Contract</h1>
           <p className="text-brand-600">For {contract.clientName as string}</p>
         </div>
@@ -106,14 +106,14 @@ export default function ContractSignPage() {
               className="w-full border border-brand-400 bg-white px-4 py-3 text-sm focus:outline-none focus:border-brand-700"
             />
           </div>
-          <label className="flex items-start gap-3 text-[13px] text-brand-600 cursor-pointer">
+          <label className="flex items-start gap-3 text-[15px] text-brand-600 cursor-pointer">
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-1" />
             I have read and agree to the terms and conditions outlined above.
           </label>
           <button
             onClick={handleSign}
             disabled={!signatureName.trim() || !consent}
-            className="w-full bg-brand-900 text-white py-3.5 text-[10px] tracking-[0.25em] hover:bg-brand-700 transition-colors disabled:opacity-40"
+            className="w-full bg-brand-900 text-white py-3.5 text-[11px] tracking-[0.25em] hover:bg-brand-700 transition-colors disabled:opacity-40"
           >
             SIGN CONTRACT
           </button>

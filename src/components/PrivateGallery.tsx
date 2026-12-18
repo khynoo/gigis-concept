@@ -74,7 +74,7 @@ export function PrivateGallery() {
       <div>
         <div className="text-center mb-10">
           <h3 className="font-script text-3xl text-brand-900 mb-2">{collectionName}</h3>
-          <p className="text-[14px] text-brand-600 leading-[1.8]">
+          <p className="text-[16px] text-brand-600 leading-[1.8]">
             {images.length} photo{images.length !== 1 ? "s" : ""} and video{images.length !== 1 ? "s" : ""}
           </p>
         </div>
@@ -158,7 +158,7 @@ export function PrivateGallery() {
               href={images[selected].src}
               download
               onClick={(e) => e.stopPropagation()}
-              className="absolute bottom-6 bg-white/90 text-brand-900 px-6 py-2.5 text-[10px] tracking-[0.2em] hover:bg-white transition-colors"
+              className="absolute bottom-6 bg-white/90 text-brand-900 px-6 py-2.5 text-[11px] tracking-[0.2em] hover:bg-white transition-colors"
             >
               DOWNLOAD
             </a>
@@ -168,7 +168,7 @@ export function PrivateGallery() {
         <div className="text-center mt-12">
           <button
             onClick={handleReset}
-            className="border border-brand-900 px-8 py-3 text-[10px] tracking-[0.25em] text-brand-900 hover:bg-brand-900 hover:text-white transition-all"
+            className="border border-brand-900 px-8 py-3 text-[11px] tracking-[0.25em] text-brand-900 hover:bg-brand-900 hover:text-white transition-all"
           >
             ENTER ANOTHER CODE
           </button>
@@ -192,7 +192,7 @@ export function PrivateGallery() {
       <button
         type="submit"
         disabled={loading}
-        className="w-full bg-brand-900 text-white py-3.5 text-[10px] tracking-[0.25em] hover:bg-brand-700 transition-colors disabled:opacity-50"
+        className="w-full bg-brand-900 text-white py-3.5 text-[11px] tracking-[0.25em] hover:bg-brand-700 transition-colors disabled:opacity-50"
       >
         {loading ? "VERIFYING..." : "ACCESS GALLERY"}
       </button>

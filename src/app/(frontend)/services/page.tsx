@@ -97,7 +97,7 @@ function FallbackContent() {
       <section className="py-16 bg-brand-50">
         <div className="max-w-5xl mx-auto px-6">
           <div className="text-center mb-10">
-            <p className="text-[10px] tracking-[0.5em] text-brand-500 mb-4 uppercase">Content Packages</p>
+            <p className="text-[11px] tracking-[0.5em] text-brand-500 mb-4 uppercase">Content Packages</p>
             <h2 className="font-script text-4xl text-brand-900">Choose Your Package</h2>
           </div>
           <PackagesDisplay service="content" />
@@ -168,7 +168,7 @@ function FallbackContent() {
       <section className="py-16 bg-white">
         <div className="max-w-5xl mx-auto px-6">
           <div className="text-center mb-10">
-            <p className="text-[10px] tracking-[0.5em] text-brand-500 mb-4 uppercase">Booth Packages</p>
+            <p className="text-[11px] tracking-[0.5em] text-brand-500 mb-4 uppercase">Booth Packages</p>
             <h2 className="font-script text-4xl text-brand-900">Choose Your Package</h2>
           </div>
           <PackagesDisplay service="booth" />

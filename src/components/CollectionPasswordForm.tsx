@@ -67,7 +67,7 @@ export function CollectionPasswordForm({ collectionName }: { collectionName: str
     return (
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-10">
-          <p className="text-[14px] text-brand-600 leading-[1.8]">
+          <p className="text-[16px] text-brand-600 leading-[1.8]">
             {images.length} item{images.length !== 1 ? "s" : ""}
           </p>
         </div>
@@ -149,7 +149,7 @@ export function CollectionPasswordForm({ collectionName }: { collectionName: str
               href={images[selected].src}
               download
               onClick={(e) => e.stopPropagation()}
-              className="absolute bottom-6 bg-white/90 text-brand-900 px-6 py-2.5 text-[10px] tracking-[0.2em] hover:bg-white transition-colors"
+              className="absolute bottom-6 bg-white/90 text-brand-900 px-6 py-2.5 text-[11px] tracking-[0.2em] hover:bg-white transition-colors"
             >
               DOWNLOAD
             </a>
@@ -174,7 +174,7 @@ export function CollectionPasswordForm({ collectionName }: { collectionName: str
       <button
         type="submit"
         disabled={loading}
-        className="w-full bg-brand-900 text-white py-3.5 text-[10px] tracking-[0.25em] hover:bg-brand-700 transition-colors disabled:opacity-50"
+        className="w-full bg-brand-900 text-white py-3.5 text-[11px] tracking-[0.25em] hover:bg-brand-700 transition-colors disabled:opacity-50"
       >
         {loading ? "VERIFYING..." : "ACCESS GALLERY"}
       </button>

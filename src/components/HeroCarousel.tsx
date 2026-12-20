@@ -1,31 +1,35 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { heroSlides } from "@/lib/site-media";
 
 interface HeroSlide {
   src: string;
   alt: string;
   type?: "image" | "video";
+  kind?: "image" | "video";
+  /** Still frame shown while a video loads. */
+  poster?: string;
+  /** CSS object-position, to keep faces in frame when cropped. */
+  position?: string;
 }
 
 const VIDEO_EXT_RE = /\.(mp4|mov|webm|avi|mkv|m4v)$/i;
 
 function isVideoSlide(slide: HeroSlide): boolean {
-  return slide.type === "video" || VIDEO_EXT_RE.test(slide.src);
+  return slide.type === "video" || slide.kind === "video" || VIDEO_EXT_RE.test(slide.src);
 }
 
-const defaultSlides: HeroSlide[] = [
-  { src: "/hero-wedding.png", alt: "Elegant bride and groom on wedding steps" },
-  { src: "/hero-champagne.png", alt: "Luxurious champagne tower at reception" },
-  { src: "/hero-nigerian.png", alt: "Diverse group of friends celebrating at a luxury photo booth" },
-  { src: "/hero-kiss.png", alt: "Bride and groom sharing a romantic kiss" },
-  { src: "/hero-reception.png", alt: "Opulent wedding reception celebration" },
-];
+const defaultSlides: HeroSlide[] = heroSlides;
+
+/** How long a photo stays up before the next slide. Videos play to the end instead. */
+const PHOTO_MS = 5000;
 
 export function HeroCarousel({ slides: slidesProp }: { slides?: HeroSlide[] } = {}) {
   const slides = slidesProp && slidesProp.length > 0 ? slidesProp : defaultSlides;
   const [current, setCurrent] = useState(0);
+  const videoRefs = useRef<Map<number, HTMLVideoElement>>(new Map());
 
   const currentIsVideo = useMemo(() => isVideoSlide(slides[current]), [slides, current]);
 
@@ -33,34 +37,70 @@ export function HeroCarousel({ slides: slidesProp }: { slides?: HeroSlide[] } = 
     setCurrent((prev) => (prev + 1) % slides.length);
   }, [slides.length]);
 
+  // Photos advance on a timer; a video slide advances when the video ends.
   useEffect(() => {
-    // Pause auto-rotation when the current slide is a video
     if (currentIsVideo) return;
-    const timer = setInterval(next, 5000);
-    return () => clearInterval(timer);
-  }, [next, currentIsVideo]);
+    const timer = setTimeout(next, PHOTO_MS);
+    return () => clearTimeout(timer);
+  }, [next, currentIsVideo, current]);
+
+  // Play the current video from the start; pause the others.
+  useEffect(() => {
+    videoRefs.current.forEach((video, i) => {
+      if (i === current) {
+        video.currentTime = 0;
+        video.play()?.catch(() => {
+          // Autoplay blocked (e.g. low-power mode): show it for a photo's time instead.
+        });
+      } else {
+        video.pause();
+      }
+    });
+  }, [current]);
+
+  // If a video can't play at all, don't get stuck on it.
+  useEffect(() => {
+    if (!currentIsVideo) return;
+    const video = videoRefs.current.get(current);
+    if (!video) return;
+    const skip = () => next();
+    video.addEventListener("error", skip);
+    // A blocked autoplay leaves the video paused; move on after a photo's time.
+    const fallback = setTimeout(() => { if (video.paused) next(); }, PHOTO_MS + 3000);
+    return () => { video.removeEventListener("error", skip); clearTimeout(fallback); };
+  }, [current, currentIsVideo, next]);
 
   return (
     <>
       {slides.map((slide, i) => {
+        const visible = `transition-opacity duration-1000 ${i === current ? "opacity-100" : "opacity-0"}`;
         if (isVideoSlide(slide)) {
+          // Load the current and the next slide's video; the rest wait.
+          const soon = i === current || i === (current + 1) % slides.length;
           return (
             <video
               key={slide.src}
+              ref={(el) => {
+                if (el) {
+                  el.muted = true; // needed for autoplay; React doesn't always set the attribute
+                  videoRefs.current.set(i, el);
+                } else {
+                  videoRefs.current.delete(i);
+                }
+              }}
               src={slide.src}
-              autoPlay
+              poster={slide.poster}
+              autoPlay={i === 0}
               muted
-              loop
               playsInline
-              preload={i === 0 ? "auto" : "metadata"}
+              preload={soon ? "auto" : "none"}
+              onEnded={() => { if (i === current) next(); }}
               disablePictureInPicture
               aria-label={slide.alt}
               // eslint-disable-next-line react/no-unknown-property
               {...{ "webkit-playsinline": "true" } as Record<string, string>}
-              style={{ objectPosition: "center center" }}
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
-                i === current ? "opacity-100" : "opacity-0"
-              }`}
+              style={{ objectPosition: slide.position || "center center" }}
+              className={`absolute inset-0 w-full h-full object-cover ${visible}`}
             />
           );
         }
@@ -71,9 +111,8 @@ export function HeroCarousel({ slides: slidesProp }: { slides?: HeroSlide[] } = 
             src={slide.src}
             alt={slide.alt}
             fill
-            className={`object-cover transition-opacity duration-1000 ${
-              i === current ? "opacity-100" : "opacity-0"
-            }`}
+            className={`object-cover ${visible}`}
+            style={slide.position ? { objectPosition: slide.position } : undefined}
             priority={i === 0}
             sizes="100vw"
           />

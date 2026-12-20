@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, act } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { HeroCarousel } from "@/components/HeroCarousel";
@@ -19,19 +19,15 @@ describe("HeroCarousel", () => {
     vi.useRealTimers();
   });
 
-  it("renders default slides when no slides prop provided", () => {
+  it("renders Genay's slides when no slides prop provided", () => {
     render(<HeroCarousel />);
     expect(
-      screen.getByAltText("Elegant bride and groom on wedding steps"),
+      screen.getByLabelText("Bride with her bridesmaids, then the groom with his groomsmen"),
     ).toBeInTheDocument();
     expect(
-      screen.getByAltText("Luxurious champagne tower at reception"),
+      screen.getByAltText("Bride and groom with Just Married props at the photo booth"),
     ).toBeInTheDocument();
-    expect(
-      screen.getByAltText(
-        "Nigerian Americans in traditional attire at photo booth",
-      ),
-    ).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /Go to slide/ })).toHaveLength(6);
   });
 
   it("renders custom slides when passed", () => {
@@ -91,5 +87,33 @@ describe("HeroCarousel", () => {
     // After clicking, the second dot should become the active one
     // (wider, bg-white). We just verify no crash and the button exists.
     expect(dot2).toBeInTheDocument();
+  });
+
+  const isActive = (n: number) => screen.getByLabelText(`Go to slide ${n}`).getAttribute("aria-current") === "true";
+
+  it("moves on from a photo after 5 seconds", () => {
+    render(<HeroCarousel slides={[{ src: "/a.png", alt: "A" }, { src: "/b.png", alt: "B" }]} />);
+    expect(isActive(1)).toBe(true);
+    act(() => { vi.advanceTimersByTime(5000); });
+    expect(isActive(2)).toBe(true);
+  });
+
+  it("stays on a video until it ends, then moves on", () => {
+    vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(function (this: HTMLMediaElement) {
+      Object.defineProperty(this, "paused", { value: false, configurable: true });
+      return Promise.resolve();
+    });
+    vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
+    render(<HeroCarousel slides={[{ src: "/clip.mp4", alt: "Clip" }, { src: "/b.png", alt: "B" }]} />);
+    act(() => { vi.advanceTimersByTime(20000); });
+    expect(isActive(1)).toBe(true);
+    fireEvent.ended(screen.getByLabelText("Clip"));
+    expect(isActive(2)).toBe(true);
+  });
+
+  it("skips a video that fails to load", () => {
+    render(<HeroCarousel slides={[{ src: "/broken.mp4", alt: "Broken" }, { src: "/b.png", alt: "B" }]} />);
+    fireEvent.error(screen.getByLabelText("Broken"));
+    expect(isActive(2)).toBe(true);
   });
 });

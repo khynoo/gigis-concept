@@ -7,6 +7,8 @@ interface Photo {
   src: string;
   alt: string;
   kind?: string;
+  /** Still frame shown before a video plays (iPhones don't preview videos). */
+  poster?: string;
 }
 
 export function GalleryGrid({ photos }: { photos: Photo[] }) {
@@ -34,6 +36,9 @@ export function GalleryGrid({ photos }: { photos: Photo[] }) {
               <video
                 ref={(el) => setVideoRef(i, el)}
                 src={photo.src}
+                poster={photo.poster}
+                preload={photo.poster ? "none" : "metadata"}
+                aria-label={photo.alt}
                 muted
                 playsInline
                 onMouseEnter={() => videoRefs.current.get(i)?.play()}
@@ -68,12 +73,15 @@ export function GalleryGrid({ photos }: { photos: Photo[] }) {
           >
             &times;
           </button>
-          <div className="relative w-full max-w-3xl aspect-[3/4]">
+          {/* Clicks on the photo or video controls shouldn't close the view */}
+          <div className="relative w-full max-w-3xl aspect-[3/4]" onClick={(e) => e.stopPropagation()}>
             {photos[selected].kind === "video" ? (
               <video
                 controls
                 autoPlay
+                playsInline
                 src={photos[selected].src}
+                poster={photos[selected].poster}
                 className="absolute inset-0 w-full h-full object-contain"
               />
             ) : (

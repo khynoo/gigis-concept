@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { GalleryTabs } from "@/components/GalleryTabs";
+import { FeaturedWork } from "@/components/FeaturedWork";
 import { PrivateGallery } from "@/components/PrivateGallery";
 import { getPayload } from "@/lib/payload";
 import { getMediaUrl } from "@/lib/render-blocks";
@@ -139,6 +140,19 @@ export default async function GalleryPage() {
           <h1 className="font-script text-5xl md:text-7xl text-brand-900">{heroHeading}</h1>
         </div>
       </section>
+
+      {/* Featured work: Genay's photo booth pictures and reels */}
+      {showGalleryPage && (
+      <section className="py-24 md:py-32 bg-white">
+        <div className="max-w-6xl mx-auto px-6">
+          <div className="text-center mb-14">
+            <p className="text-[11px] tracking-[0.5em] text-brand-500 mb-4 uppercase">Portfolio</p>
+            <h2 className="font-script text-4xl md:text-5xl text-brand-900">Our Favorite Moments</h2>
+          </div>
+          <FeaturedWork />
+        </div>
+      </section>
+      )}
 
       {/* Public Gallery */}
       {showGalleryPage && collections.length > 0 && (

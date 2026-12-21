@@ -30,12 +30,12 @@ const photo = (name: string, alt: string): SiteMedia => ({
 
 /** Homepage "Capturing Moments" slideshow, in order. */
 export const heroSlides: SiteMedia[] = [
-  video("wedding-party-entrance", "Bride with her bridesmaids, then the groom with his groomsmen"),
-  photo("img_3547", "Bride and groom with Just Married props at the photo booth"),
-  video("yellow-bridal-party", "Bride in white celebrating with bridesmaids in yellow", "center 35%"),
-  photo("img_3549", "Editorial portrait of a bride and groom"),
+  video("hampton-social-event-v2", "Guests celebrating at a styled event"),
   video("bride-bouquet-to-groom", "Bride with her bouquet walking to the groom", "center 40%"),
-  video("hampton-social-event", "Guests celebrating at a styled event"),
+  photo("img_3547", "Bride and groom with Just Married props at the photo booth"),
+  video("wedding-party-entrance", "Bride with her bridesmaids, then the groom with his groomsmen"),
+  photo("img_3549", "Editorial portrait of a bride and groom"),
+  video("yellow-bridal-party", "Bride in white celebrating with bridesmaids in yellow", "center 35%"),
 ];
 
 /** Gallery page: photo booth pictures. */

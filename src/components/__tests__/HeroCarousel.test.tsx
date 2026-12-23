@@ -22,12 +22,12 @@ describe("HeroCarousel", () => {
   it("renders Genay's slides when no slides prop provided", () => {
     render(<HeroCarousel />);
     expect(
-      screen.getByLabelText("Bride with her bridesmaids, then the groom with his groomsmen"),
+      screen.getByLabelText("Bride with her bouquet walking to the groom"),
     ).toBeInTheDocument();
     expect(
       screen.getByAltText("Bride and groom with Just Married props at the photo booth"),
     ).toBeInTheDocument();
-    expect(screen.getAllByRole("button", { name: /Go to slide/ })).toHaveLength(6);
+    expect(screen.getAllByRole("button", { name: /Go to slide/ })).toHaveLength(5);
   });
 
   it("renders custom slides when passed", () => {

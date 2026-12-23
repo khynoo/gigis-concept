@@ -30,12 +30,11 @@ const photo = (name: string, alt: string): SiteMedia => ({
 
 /** Homepage "Capturing Moments" slideshow, in order. */
 export const heroSlides: SiteMedia[] = [
-  video("hampton-social-event-v2", "Guests celebrating at a styled event"),
-  video("bride-bouquet-to-groom", "Bride with her bouquet walking to the groom", "center 40%"),
-  photo("img_3547", "Bride and groom with Just Married props at the photo booth"),
-  video("wedding-party-entrance", "Bride with her bridesmaids, then the groom with his groomsmen"),
-  photo("img_3549", "Editorial portrait of a bride and groom"),
+  video("wedding-dress-to-groom", "Bride with her bouquet walking to the groom", "center 40%"),
   video("yellow-bridal-party", "Bride in white celebrating with bridesmaids in yellow", "center 35%"),
+  photo("img_3547", "Bride and groom with Just Married props at the photo booth"),
+  video("hampton-social-event-v2", "Guests celebrating at a styled event"),
+  photo("img_3549", "Editorial portrait of a bride and groom"),
 ];
 
 /** Gallery page: photo booth pictures. */
@@ -45,9 +44,6 @@ export const photoBoothPhotos: SiteMedia[] = [
   photo("img_3546", "Friends at the photo booth in black and white"),
   photo("img_3545", "Couple with Hello Gorgeous props"),
   photo("img_3550", "Couple at a formal event"),
-  photo("img_3542", "Bride and groom at the photo booth"),
-  photo("img_3543", "Bridesmaid portrait"),
-  photo("img_3544", "Bride and bridesmaids"),
 ];
 
 /** Gallery page: content creation reels. */
@@ -61,4 +57,6 @@ export const contentReels: SiteMedia[] = [
   video("outdoor-ceremony-reception", "Outdoor ceremony and reception"),
   video("couple-dancing", "Couple dancing"),
   video("reception-moment", "Reception moment"),
+  video("groom-getting-ready", "Groom and groomsmen getting ready"),
+  video("pony-party", "Pink pony-themed birthday party"),
 ];
